@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Clients{% endblock %}
+{% block body %}
+<div class="app-layout">
+    {% include 'partials/sidebar.html' with active='clients' %}
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-header-row">
+                <div>
+                    <div class="page-title">Clients</div>
+                    <div class="page-subtitle">Manage your companies and contacts</div>
+                </div>
+                <a href="{% url 'client_create' %}" class="btn btn-primary">✦ Add Client</a>
+            </div>
+        </div>
+
+        <div class="page-content">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Hero Image -->
+            <div class="hero-image-card" style="background-image: url('https://images.pexels.com/photos/3184287/pexels-photo-3184287.jpeg?auto=compress&cs=tinysrgb&w=1200');">
+                <div class="hero-image-content">
+                    <h3>Your Client Network</h3>
+                    <p>{{ clients.count }} companies in your portfolio</p>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <form class="filter-bar" method="get">
+                <div class="search-input">
+                    <input type="text" name="search" value="{{ search }}" placeholder="Search clients...">
+                </div>
+                <button type="submit" class="btn btn-secondary">Search</button>
+                {% if search %}
+                <a href="{% url 'client_list' %}" class="btn btn-secondary">Clear</a>
+                {% endif %}
+            </form>
+
+            <!-- Client Grid -->
+            <div class="grid-auto stagger-children">
+                {% for client in clients %}
+                <div class="client-card">
+                    <div class="client-avatar-lg">{{ client.company_name|first|upper }}</div>
+                    <div class="client-card-name">{{ client.company_name }}</div>
+                    <div class="client-card-contact">{{ client.contact_person|default:"No contact person" }}</div>
+                    <div class="client-card-info">
+                        {% if client.email %}
+                        <span>📧 {{ client.email }}</span>
+                        {% endif %}
+                        {% if client.phone %}
+                        <span>📱 {{ client.phone }}</span>
+                        {% endif %}
+                        <span>📁 {{ client.projects.count }} projects</span>
+                    </div>
+                    <div class="client-card-actions">
+                        <a href="{% url 'client_detail' client.pk %}" class="btn btn-sm btn-secondary" style="flex:1;">View</a>
+                        <a href="{% url 'client_edit' client.pk %}" class="btn btn-sm btn-secondary" style="flex:1;">Edit</a>
+                        <form method="post" action="{% url 'client_delete' client.pk %}" style="flex:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger btn-icon" data-tooltip="Delete" onclick="return confirm('Delete this client?')">✕</button>
+                        </form>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <div class="empty-state-icon">🏢</div>
+                    <h3>No clients yet</h3>
+                    <p>Add your first client to get started with project management.</p>
+                    <a href="{% url 'client_create' %}" class="btn btn-primary">✦ Add First Client</a>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </main>
+</div>
+{% endblock %}

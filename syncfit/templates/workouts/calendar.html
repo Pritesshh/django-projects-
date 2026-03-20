@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load syncfit_tags %}
+
+{% block title %}Calendar — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title animate-slide-up">📅 Workout Calendar</h1>
+</div>
+
+<div class="card animate-slide-up animate-slide-up-1">
+  <div class="calendar-header">
+    <a href="{% url 'workout_calendar' %}?year={{ prev_year }}&month={{ prev_month }}" class="btn btn-ghost btn-sm">
+      ← Prev
+    </a>
+    <h2 class="calendar-title">{{ month_name }} {{ year }}</h2>
+    <a href="{% url 'workout_calendar' %}?year={{ next_year }}&month={{ next_month }}" class="btn btn-ghost btn-sm">
+      Next →
+    </a>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="calendar-day-header">Mon</div>
+    <div class="calendar-day-header">Tue</div>
+    <div class="calendar-day-header">Wed</div>
+    <div class="calendar-day-header">Thu</div>
+    <div class="calendar-day-header">Fri</div>
+    <div class="calendar-day-header">Sat</div>
+    <div class="calendar-day-header">Sun</div>
+
+    {% for week in weeks %}
+      {% for day in week %}
+        {% if day == 0 %}
+          <div class="calendar-day empty"></div>
+        {% else %}
+          <div class="calendar-day {% if day == today_day %}today{% endif %}">
+            <a href="{% url 'day_view' year month day %}" class="calendar-day-link">
+              <div class="calendar-day-number">{{ day }}</div>
+              {% if day in day_data %}
+                <div class="calendar-indicators">
+                  {% with dd=day_data %}
+                    {% for key, val in dd.items %}
+                      {% if key == day %}
+                        {% if val.planned > val.completed %}
+                          <span class="calendar-dot dot-planned" title="Planned"></span>
+                        {% endif %}
+                        {% if val.completed > 0 %}
+                          <span class="calendar-dot dot-completed" title="Completed"></span>
+                        {% endif %}
+                        {% if val.sessions > 0 %}
+                          <span class="calendar-dot dot-session" title="Session"></span>
+                        {% endif %}
+                        {% if val.habits %}
+                          <span class="calendar-dot dot-habit" title="Habits"></span>
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endwith %}
+                </div>
+              {% endif %}
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  <div class="calendar-legend mt-6">
+    <div class="legend-item">
+      <span class="legend-dot dot-planned"></span>
+      <span>Pending</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot dot-completed"></span>
+      <span>Completed</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot dot-session"></span>
+      <span>Session</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot dot-habit"></span>
+      <span>Habits</span>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6 animate-slide-up animate-slide-up-2">
+  <a href="{% url 'day_view' today.year today.month today.day %}" class="btn btn-primary">
+    📋 View Today
+  </a>
+</div>
+{% endblock %}

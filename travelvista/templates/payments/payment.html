@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment — ₹{{ total|floatformat:0 }}{% endblock %}
+
+{% block content %}
+<div class="payment-page">
+  <div class="container">
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step completed">
+        <span class="step-number">✓</span>
+        <span class="step-label">Seats</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step completed">
+        <span class="step-number">✓</span>
+        <span class="step-label">Passengers</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step active">
+        <span class="step-number">3</span>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-label">Confirmation</span>
+      </div>
+    </div>
+
+    <form method="POST" action="{% url 'payments:process_payment' booking.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="payment_method" id="payment-method-input" value="UPI">
+
+      <div class="payment-layout">
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+          <h2 style="font-family: var(--font-display); font-size:1.6rem; margin-bottom:24px;">
+            Choose Payment Method
+          </h2>
+
+          <div class="payment-method-card active" data-method="UPI">
+            <input type="radio" name="payment_radio" value="UPI" checked style="display:none;">
+            <div class="payment-method-icon" style="font-size:1.5rem;">📱</div>
+            <div class="payment-method-info">
+              <h4>UPI</h4>
+              <p>Pay using Google Pay, PhonePe, Paytm or any UPI app</p>
+            </div>
+          </div>
+
+          <div class="payment-method-card" data-method="CARD">
+            <input type="radio" name="payment_radio" value="CARD" style="display:none;">
+            <div class="payment-method-icon" style="font-size:1.5rem;">💳</div>
+            <div class="payment-method-info">
+              <h4>Credit / Debit Card</h4>
+              <p>Visa, Mastercard, Rupay — all major cards accepted</p>
+            </div>
+          </div>
+
+          <div class="payment-method-card" data-method="NETBANKING">
+            <input type="radio" name="payment_radio" value="NETBANKING" style="display:none;">
+            <div class="payment-method-icon" style="font-size:1.5rem;">🏦</div>
+            <div class="payment-method-info">
+              <h4>Net Banking</h4>
+              <p>All major Indian banks supported</p>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              Pay ₹{{ total|floatformat:0 }} →
+            </button>
+          </div>
+
+          <p style="text-align:center; margin-top:16px; font-size:0.82rem; color:var(--text-muted);">
+            🔒 Secured by 256-bit SSL encryption. Your payment details are safe.
+          </p>
+        </div>
+
+        <!-- Fare Breakdown -->
+        <div>
+          <div class="fare-summary">
+            <h3>Fare Breakdown</h3>
+
+            <div class="fare-line">
+              <span>Base Fare ({{ passengers|length }} passenger{{ passengers|length|pluralize }})</span>
+              <span>₹{{ base_fare|floatformat:0 }}</span>
+            </div>
+            <div class="fare-line">
+              <span>Taxes & Fees</span>
+              <span>₹{{ taxes|floatformat:0 }}</span>
+            </div>
+            <div class="fare-line">
+              <span>Service Fee</span>
+              <span>₹{{ service_fee|floatformat:0 }}</span>
+            </div>
+            <div class="fare-line total">
+              <span>Total Amount</span>
+              <span>₹{{ total|floatformat:0 }}</span>
+            </div>
+          </div>
+
+          <div class="fare-summary" style="margin-top:16px;">
+            <h3>Booking Details</h3>
+            <div class="summary-item">
+              <span class="label">Booking ID</span>
+              <span class="value" style="font-family: var(--font-mono); font-size:0.85rem;">{{ booking.booking_id }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Transport</span>
+              <span class="value">{{ booking.transport.name }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Route</span>
+              <span class="value">{{ booking.transport.source }} → {{ booking.transport.destination }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Passengers</span>
+              <span class="value">{{ passengers|length }}</span>
+            </div>
+
+            <div style="margin-top:12px;">
+              {% for p in passengers %}
+              <div style="display:flex; justify-content:space-between; padding:6px 0; font-size:0.85rem;">
+                <span>{{ p.name }}</span>
+                <span style="color:var(--text-muted);">Seat {{ p.seat.seat_number }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

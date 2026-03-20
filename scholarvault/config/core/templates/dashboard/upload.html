@@ -1,0 +1,72 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Upload Paper{% endblock %}
+
+{% block content %}
+<div class="sv-page-header">
+    <div>
+        <h1 class="sv-page-title">Upload Paper</h1>
+        <p class="sv-page-subtitle">Add a new research paper to your library</p>
+    </div>
+    <a href="{% url 'library' %}" class="sv-btn sv-btn-ghost sv-btn-sm">← Back to Library</a>
+</div>
+
+<div class="sv-card" style="max-width:720px;">
+    <div class="sv-card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="sv-form-group">
+                <label>Paper Title *</label>
+                {{ form.title }}
+                {% if form.title.errors %}<div class="sv-form-error">{{ form.title.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="sv-form-row">
+                <div class="sv-form-group">
+                    <label>Author(s) *</label>
+                    {{ form.author }}
+                    {% if form.author.errors %}<div class="sv-form-error">{{ form.author.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="sv-form-group">
+                    <label>Year *</label>
+                    {{ form.year }}
+                    {% if form.year.errors %}<div class="sv-form-error">{{ form.year.errors.0 }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="sv-form-group">
+                <label>Category</label>
+                {{ form.category }}
+                <p class="sv-body-sm" style="margin-top:var(--space-xs);">
+                    Don't see your category? <a href="{% url 'tags' %}" style="color:var(--accent);font-weight:600;">Create one here</a>
+                </p>
+            </div>
+
+            <div class="sv-form-group">
+                <label>Tags (comma separated)</label>
+                {{ form.tags_input }}
+                <p class="sv-body-sm" style="margin-top:var(--space-xs);">Example: machine-learning, NLP, transformer</p>
+            </div>
+
+            <div class="sv-form-group">
+                <label>Abstract</label>
+                {{ form.abstract }}
+            </div>
+
+            <div class="sv-form-group">
+                <label>PDF File *</label>
+                {{ form.pdf_file }}
+                {% if form.pdf_file.errors %}<div class="sv-form-error">{{ form.pdf_file.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div style="display:flex;gap:var(--space-md);margin-top:var(--space-xl);">
+                <button type="submit" class="sv-btn sv-btn-accent sv-btn-lg">
+                    Upload Paper →
+                </button>
+                <a href="{% url 'library' %}" class="sv-btn sv-btn-ghost sv-btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

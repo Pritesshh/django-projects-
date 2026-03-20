@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - CareerTrack{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">{{ user.first_name|default:user.username|first|upper }}</div>
+            <div class="profile-info">
+                <h1>{{ user.first_name|default:user.username }}</h1>
+                <p>{{ user.email }}</p>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>Account Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Full Name</label>
+                    <p>{{ user.first_name|default:user.username }}</p>
+                </div>
+                <div class="info-item">
+                    <label>Email</label>
+                    <p>{{ user.email }}</p>
+                </div>
+                <div class="info-item">
+                    <label>Member Since</label>
+                    <p>{{ user.date_joined|date:"F d, Y" }}</p>
+                </div>
+                <div class="info-item">
+                    <label>Total Applications</label>
+                    <p>{{ total_applications }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>Security</h2>
+            <form method="POST" action="{% url 'change_password' %}" class="change-password-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="id_old_password">Current Password</label>
+                    <input type="password" id="id_old_password" name="old_password" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_new_password">New Password</label>
+                    <input type="password" id="id_new_password" name="new_password" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_new_password_confirm">Confirm New Password</label>
+                    <input type="password" id="id_new_password_confirm" name="new_password_confirm" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

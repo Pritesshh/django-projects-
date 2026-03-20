@@ -1,0 +1,22 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Exercise — SyncFit{% endblock %}
+
+{% block content %}
+<div class="confirm-card card animate-scale-in">
+  <div class="confirm-icon">🗑️</div>
+  <h1 class="confirm-title">Delete "{{ exercise.name }}"?</h1>
+  <p class="confirm-desc">
+    This will permanently delete this exercise and remove it from any future workout plans.
+    This action cannot be undone.
+  </p>
+  <div class="confirm-actions">
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    </form>
+    <a href="{% url 'exercise_list' %}" class="btn btn-ghost">Cancel</a>
+  </div>
+</div>
+{% endblock %}

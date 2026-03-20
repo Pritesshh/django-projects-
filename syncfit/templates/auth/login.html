@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In — SyncFit{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <div class="auth-card animate-scale-in">
+    <div class="auth-brand">
+      <a href="{% url 'landing' %}" class="nav-brand" style="justify-content:center;">
+        <span class="nav-brand-icon">⚡</span>
+        <span class="auth-brand-name">SyncFit</span>
+      </a>
+    </div>
+
+    <div class="card">
+      <h1 class="auth-title">Welcome back</h1>
+
+      {% if form.errors %}
+      <div class="form-errors-list">
+        <ul>
+          {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="id_username" class="form-label">Username</label>
+          {{ form.username }}
+        </div>
+
+        <div class="form-group">
+          <label for="id_password" class="form-label">Password</label>
+          {{ form.password }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg mt-6">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="{% url 'signup' %}">Create one</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

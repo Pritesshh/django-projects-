@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load syncfit_tags %}
+
+{% block title %}Exercises — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title animate-slide-up">💪 Exercise Library</h1>
+      <p class="page-subtitle animate-slide-up animate-slide-up-1">
+        {{ exercises.count }} exercise{{ exercises.count|pluralize:"s" }} · Level: {{ profile.get_level_display }}
+      </p>
+    </div>
+    <a href="{% url 'exercise_create' %}" class="btn btn-primary animate-slide-up animate-slide-up-1">
+      + Add Exercise
+    </a>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="filter-pills animate-slide-up animate-slide-up-2">
+  <a href="{% url 'exercise_list' %}" class="filter-pill {% if not selected_group %}active{% endif %}">All</a>
+  {% for value, label in muscle_groups %}
+  <a href="{% url 'exercise_list' %}?group={{ value }}" class="filter-pill {% if selected_group == value %}active{% endif %}">
+    {{ label }}
+  </a>
+  {% endfor %}
+</div>
+
+<!-- Exercise List -->
+{% if exercises %}
+  {% for exercise in exercises %}
+  <div class="exercise-card animate-slide-up animate-slide-up-{{ forloop.counter }}">
+    <div class="exercise-muscle-icon">
+      {% if exercise.muscle_group == 'chest' %}🫁{% elif exercise.muscle_group == 'back' %}🔙{% elif exercise.muscle_group == 'shoulders' %}🤷{% elif exercise.muscle_group == 'biceps' %}💪{% elif exercise.muscle_group == 'triceps' %}💪{% elif exercise.muscle_group == 'legs' %}🦵{% elif exercise.muscle_group == 'glutes' %}🍑{% elif exercise.muscle_group == 'core' %}🎯{% elif exercise.muscle_group == 'cardio' %}❤️{% elif exercise.muscle_group == 'full_body' %}🏃{% else %}🏋️{% endif %}
+    </div>
+    <div class="exercise-info">
+      <div class="exercise-name">{{ exercise.name }}</div>
+      <div class="exercise-meta">
+        {{ exercise.get_muscle_group_display }}
+        {% if exercise.equipment %} · {{ exercise.equipment }}{% endif %}
+        · {{ exercise.get_unit_display }}
+        {% with rec=exercise.recommended_weight_for_level|default:0 %}
+          {% if exercise.recommended_weight_for_level %}
+            · Rec: {{ exercise.recommended_weight_for_level }}kg
+          {% endif %}
+        {% endwith %}
+      </div>
+      {% if exercise.notes %}
+      <div class="text-xs text-muted mt-1">{{ exercise.notes|truncatewords:15 }}</div>
+      {% endif %}
+    </div>
+    <div class="exercise-actions">
+      <a href="{% url 'exercise_edit' exercise.pk %}" class="btn btn-ghost btn-sm">Edit</a>
+      <a href="{% url 'exercise_delete' exercise.pk %}" class="btn btn-ghost btn-sm" style="color:var(--color-error);">Delete</a>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <div class="empty-state">
+      <div class="empty-icon">💪</div>
+      <p class="empty-title">No exercises yet</p>
+      <p class="empty-desc">Add your first exercise to start building workout plans.</p>
+      <a href="{% url 'exercise_create' %}" class="btn btn-primary">+ Add Exercise</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Application - CareerTrack{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-container">
+        <div class="form-page-header">
+            <div>
+                <h1>Edit Job Application</h1>
+                <p class="form-subtitle">Update the details of your job application</p>
+            </div>
+            <a href="{% url 'job_detail' application.pk %}" class="btn btn-secondary">Back to Details</a>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="job-form">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger mb-4">
+                    Please fix the errors below.
+                </div>
+            {% endif %}
+
+            <div class="form-section">
+                <h2>Job Details</h2>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_company">Company</label>
+                            {{ form.company }}
+                            {% if form.company.errors %}
+                                <div class="text-danger mt-1">{{ form.company.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_job_title">Job Title</label>
+                            {{ form.job_title }}
+                            {% if form.job_title.errors %}
+                                <div class="text-danger mt-1">{{ form.job_title.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_category">Category</label>
+                            {{ form.category }}
+                            {% if form.category.errors %}
+                                <div class="text-danger mt-1">{{ form.category.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_location">Location</label>
+                            {{ form.location }}
+                            {% if form.location.errors %}
+                                <div class="text-danger mt-1">{{ form.location.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_job_link">Job Link</label>
+                            {{ form.job_link }}
+                            {% if form.job_link.errors %}
+                                <div class="text-danger mt-1">{{ form.job_link.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_salary_range">Salary Range</label>
+                            {{ form.salary_range }}
+                            {% if form.salary_range.errors %}
+                                <div class="text-danger mt-1">{{ form.salary_range.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Application Timeline</h2>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_date_applied">Date Applied</label>
+                            {{ form.date_applied }}
+                            {% if form.date_applied.errors %}
+                                <div class="text-danger mt-1">{{ form.date_applied.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_status">Application Status</label>
+                            {{ form.status }}
+                            {% if form.status.errors %}
+                                <div class="text-danger mt-1">{{ form.status.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_next_interview_date">Next Interview Date</label>
+                            {{ form.next_interview_date }}
+                            {% if form.next_interview_date.errors %}
+                                <div class="text-danger mt-1">{{ form.next_interview_date.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Recruiter Information</h2>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_recruiter_name">Recruiter Name</label>
+                            {{ form.recruiter_name }}
+                            {% if form.recruiter_name.errors %}
+                                <div class="text-danger mt-1">{{ form.recruiter_name.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="id_recruiter_email">Recruiter Email</label>
+                            {{ form.recruiter_email }}
+                            {% if form.recruiter_email.errors %}
+                                <div class="text-danger mt-1">{{ form.recruiter_email.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Documents & Notes</h2>
+
+                <div class="form-row">
+                    <div class="form-col full">
+                        <div class="form-group">
+                            <label for="id_resume">Resume</label>
+                            {{ form.resume }}
+                            {% if application.resume %}
+                                <p class="help-text">
+                                    Current:
+                                    <a href="{{ application.resume.url }}" target="_blank">{{ application.resume.name|slice:"-30:" }}</a>
+                                </p>
+                            {% endif %}
+                            {% if form.resume.errors %}
+                                <div class="text-danger mt-1">{{ form.resume.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col full">
+                        <div class="form-group">
+                            <label for="id_notes">Notes</label>
+                            {{ form.notes }}
+                            {% if form.notes.errors %}
+                                <div class="text-danger mt-1">{{ form.notes.errors|join:", " }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">Update Application</button>
+                <a href="{% url 'job_detail' application.pk %}" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

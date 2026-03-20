@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+  <div class="container">
+    <div class="dashboard-header">
+      <h1>Welcome, {{ user.first_name|default:user.username }} 👋</h1>
+      <p>Here's your travel overview</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card reveal reveal-d1">
+        <div class="stat-label">Total Bookings</div>
+        <div class="stat-value" style="color: var(--accent-blue);">{{ total_bookings }}</div>
+      </div>
+      <div class="stat-card reveal reveal-d2">
+        <div class="stat-label">Confirmed Trips</div>
+        <div class="stat-value" style="color: var(--accent-teal);">{{ confirmed_bookings }}</div>
+      </div>
+      <div class="stat-card reveal reveal-d3">
+        <div class="stat-label">Total Spent</div>
+        <div class="stat-value" style="color: var(--accent-amber);">₹{{ total_spent|floatformat:0 }}</div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div style="display:flex; gap:12px; margin-bottom:40px;">
+      <a href="{% url 'transport:landing' %}" class="btn btn-primary">
+        + Book New Trip
+      </a>
+      <a href="{% url 'accounts:booking_history' %}" class="btn btn-secondary">
+        📋 View All Bookings
+      </a>
+    </div>
+
+    <!-- Upcoming Bookings -->
+    <div class="dashboard-section">
+      <h2>Upcoming Trips</h2>
+
+      {% if upcoming_bookings %}
+      <div class="results-list">
+        {% for booking in upcoming_bookings %}
+        <div class="result-card reveal reveal-d{{ forloop.counter }}">
+          <div class="result-info">
+            <div class="result-name">
+              <span class="type-badge {{ booking.transport.transport_type|lower }}">
+                {{ booking.transport.transport_type }}
+              </span>
+              <h3>{{ booking.transport.name }}</h3>
+            </div>
+
+            <div class="result-route">
+              <div class="route-point">
+                <span class="route-time">{{ booking.transport.departure_time|time:"H:i" }}</span>
+                <span class="route-city">{{ booking.transport.source }}</span>
+              </div>
+              <div class="route-line">
+                <span class="duration">{{ booking.transport.duration }}</span>
+                <div class="line"></div>
+              </div>
+              <div class="route-point">
+                <span class="route-time">{{ booking.transport.arrival_time|time:"H:i" }}</span>
+                <span class="route-city">{{ booking.transport.destination }}</span>
+              </div>
+            </div>
+
+            <div class="result-meta-info">
+              <span>📅 {{ booking.transport.date|date:"d M Y" }}</span>
+              <span>🎫 {{ booking.booking_id }}</span>
+            </div>
+          </div>
+
+          <div class="result-action">
+            <div class="result-price">
+              <div class="amount">₹{{ booking.total_amount|floatformat:0 }}</div>
+            </div>
+            <span class="status-badge {{ booking.status|lower }}">{{ booking.status }}</span>
+            <a href="{% url 'bookings:confirmation' booking.pk %}" class="btn btn-secondary btn-sm">
+              View Ticket
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="icon">🗺️</div>
+        <h3>No upcoming trips</h3>
+        <p>Start planning your next adventure!</p>
+        <a href="{% url 'transport:landing' %}" class="btn btn-primary">Search Routes</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

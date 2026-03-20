@@ -1,0 +1,110 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="sv-page-header">
+    <div>
+        <h1 class="sv-page-title">Welcome back, {{ user.username }}</h1>
+        <p class="sv-page-subtitle">Here's an overview of your research library</p>
+    </div>
+    <a href="{% url 'upload' %}" class="sv-btn sv-btn-accent">
+        ⬆️ Upload Paper
+    </a>
+</div>
+
+<!-- Stats -->
+<div class="sv-dashboard-stats">
+    <div class="sv-stat-card">
+        <div class="sv-stat-card-icon" style="background:var(--accent-pale);color:var(--accent);">📄</div>
+        <div class="sv-stat-card-value">{{ total_papers }}</div>
+        <div class="sv-stat-card-label">Total Papers</div>
+    </div>
+    <div class="sv-stat-card">
+        <div class="sv-stat-card-icon" style="background:var(--sage-light);color:var(--sage);">🏷️</div>
+        <div class="sv-stat-card-value">{{ total_tags }}</div>
+        <div class="sv-stat-card-label">Tags</div>
+    </div>
+    <div class="sv-stat-card">
+        <div class="sv-stat-card-icon" style="background:var(--amber-light);color:var(--amber);">📝</div>
+        <div class="sv-stat-card-value">{{ total_notes }}</div>
+        <div class="sv-stat-card-label">Notes</div>
+    </div>
+    <div class="sv-stat-card">
+        <div class="sv-stat-card-icon" style="background:var(--sky-light);color:var(--sky);">📁</div>
+        <div class="sv-stat-card-value">{{ categories.count }}</div>
+        <div class="sv-stat-card-label">Categories</div>
+    </div>
+</div>
+
+<div class="sv-grid-2">
+    <!-- Recent Papers -->
+    <div class="sv-card">
+        <div class="sv-card-header">
+            <h3 class="sv-card-title">Recent Papers</h3>
+            <a href="{% url 'library' %}" class="sv-btn sv-btn-ghost sv-btn-sm">View All</a>
+        </div>
+        <div class="sv-card-body" style="padding:0;">
+            {% if recent_papers %}
+                <div class="sv-table-wrap">
+                    <table class="sv-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Year</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for paper in recent_papers %}
+                            <tr>
+                                <td>
+                                    <span class="sv-table-title">
+                                        <a href="{% url 'paper_detail' paper.pk %}">{{ paper.title }}</a>
+                                    </span>
+                                </td>
+                                <td style="color:var(--ink-muted);font-size:0.85rem;">{{ paper.author }}</td>
+                                <td style="color:var(--ink-muted);font-size:0.85rem;">{{ paper.year }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="sv-empty">
+                    <div class="sv-empty-icon">📄</div>
+                    <h3>No papers yet</h3>
+                    <p>Upload your first research paper to get started.</p>
+                    <a href="{% url 'upload' %}" class="sv-btn sv-btn-accent sv-btn-sm">Upload Paper</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Tags Overview -->
+    <div class="sv-card">
+        <div class="sv-card-header">
+            <h3 class="sv-card-title">Your Tags</h3>
+            <a href="{% url 'tags' %}" class="sv-btn sv-btn-ghost sv-btn-sm">Manage</a>
+        </div>
+        <div class="sv-card-body">
+            {% if tags %}
+                <div class="sv-tags-grid">
+                    {% for tag in tags %}
+                        <a href="{% url 'library' %}?tag={{ tag.name }}" class="sv-tag-chip">
+                            🏷️ {{ tag.name }}
+                            <span class="sv-tag-count">{{ tag.paper_count }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="sv-empty" style="padding:var(--space-xl);">
+                    <div class="sv-empty-icon">🏷️</div>
+                    <h3>No tags yet</h3>
+                    <p>Tags are created when you upload papers.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

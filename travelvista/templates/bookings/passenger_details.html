@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Passenger Details{% endblock %}
+
+{% block content %}
+<div class="passenger-page">
+  <div class="container">
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step completed">
+        <span class="step-number">✓</span>
+        <span class="step-label">Seats</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step active">
+        <span class="step-number">2</span>
+        <span class="step-label">Passengers</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-label">Confirmation</span>
+      </div>
+    </div>
+
+    <form method="POST" action="{% url 'bookings:passenger_details' transport.pk %}">
+      {% csrf_token %}
+
+      <div class="passenger-layout">
+        <!-- Passenger Forms -->
+        <div class="passenger-form-container">
+          <h2 class="page-title">Passenger Details</h2>
+
+          {% for seat in selected_seats %}
+          <div class="passenger-card">
+            <div class="passenger-card-header">
+              <h3>Passenger {{ forloop.counter }}</h3>
+              <span class="seat-tag">Seat {{ seat.seat_number }}</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="name_{{ forloop.counter0 }}">Full Name</label>
+                <input type="text"
+                       name="name_{{ forloop.counter0 }}"
+                       id="name_{{ forloop.counter0 }}"
+                       class="form-input"
+                       placeholder="Enter full name"
+                       required>
+              </div>
+
+              <div class="form-group">
+                <label for="age_{{ forloop.counter0 }}">Age</label>
+                <input type="number"
+                       name="age_{{ forloop.counter0 }}"
+                       id="age_{{ forloop.counter0 }}"
+                       class="form-input"
+                       placeholder="Age"
+                       min="1"
+                       max="120"
+                       required>
+              </div>
+
+              <div class="form-group">
+                <label for="gender_{{ forloop.counter0 }}">Gender</label>
+                <select name="gender_{{ forloop.counter0 }}"
+                        id="gender_{{ forloop.counter0 }}"
+                        class="form-input"
+                        required>
+                  <option value="M">Male</option>
+                  <option value="F">Female</option>
+                  <option value="O">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact_{{ forloop.counter0 }}">Phone</label>
+                <input type="tel"
+                       name="contact_{{ forloop.counter0 }}"
+                       id="contact_{{ forloop.counter0 }}"
+                       class="form-input"
+                       placeholder="Phone number">
+              </div>
+
+              <div class="form-group">
+                <label for="email_{{ forloop.counter0 }}">Email</label>
+                <input type="email"
+                       name="email_{{ forloop.counter0 }}"
+                       id="email_{{ forloop.counter0 }}"
+                       class="form-input"
+                       placeholder="Email address">
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            Proceed to Payment
+          </button>
+        </div>
+
+        <!-- Summary Sidebar -->
+        <div>
+          <div class="fare-summary">
+            <h3>Trip Summary</h3>
+
+            <div class="summary-item">
+              <span class="label">Transport</span>
+              <span class="value">
+                <span class="type-badge {{ transport.transport_type|lower }}">
+                  {{ transport.transport_type }}
+                </span>
+              </span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Name</span>
+              <span class="value">{{ transport.name }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Route</span>
+              <span class="value">{{ transport.source }} → {{ transport.destination }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Date</span>
+              <span class="value">{{ transport.date|date:"d M Y" }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Time</span>
+              <span class="value">{{ transport.departure_time|time:"H:i" }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Passengers</span>
+              <span class="value">{{ seat_count }}</span>
+            </div>
+
+            <div class="selected-seats-section">
+              <div class="selected-seats-label">Selected Seats</div>
+              <div class="selected-seats-list">
+                {% for seat in selected_seats %}
+                <span class="selected-seat-tag">{{ seat.seat_number }}</span>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="fare-line total">
+              <span>Total Amount</span>
+              <span>₹{{ total_amount|floatformat:0 }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

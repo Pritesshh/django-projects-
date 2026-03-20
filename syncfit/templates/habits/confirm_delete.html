@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Habit — SyncFit{% endblock %}
+
+{% block content %}
+<div class="confirm-card card animate-scale-in">
+  <div class="confirm-icon">🗑️</div>
+  <h1 class="confirm-title">Delete "{{ habit.name }}"?</h1>
+  <p class="confirm-desc">
+    This will permanently delete this habit and all its completion logs.
+    This action cannot be undone.
+  </p>
+  <div class="confirm-actions">
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    </form>
+    <a href="{% url 'habit_list' %}" class="btn btn-ghost">Cancel</a>
+  </div>
+</div>
+{% endblock %}

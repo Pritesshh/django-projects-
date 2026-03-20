@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ client.company_name }}{% endblock %}
+{% block body %}
+<div class="app-layout">
+    {% include 'partials/sidebar.html' with active='clients' %}
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a href="{% url 'client_list' %}">Clients</a>
+                <span>›</span>
+                <span class="current">{{ client.company_name }}</span>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="detail-header">
+                <div class="detail-header-info">
+                    <div class="detail-header-row">
+                        <div class="client-avatar-lg">{{ client.company_name|first|upper }}</div>
+                        <div>
+                            <h1>{{ client.company_name }}</h1>
+                            <div class="detail-header-meta">
+                                {% if client.contact_person %}<span class="detail-meta-item">👤 {{ client.contact_person }}</span>{% endif %}
+                                {% if client.email %}<span class="detail-meta-item">📧 {{ client.email }}</span>{% endif %}
+                                {% if client.phone %}<span class="detail-meta-item">📱 {{ client.phone }}</span>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-actions">
+                    <a href="{% url 'client_edit' client.pk %}" class="btn btn-secondary">Edit</a>
+                    <form method="post" action="{% url 'client_delete' client.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this client?')">Delete</button>
+                    </form>
+                </div>
+            </div>
+
+            {% if client.notes %}
+            <div class="card mb-24">
+                <div class="card-body">
+                    <div class="section-title">Notes</div>
+                    <p class="text-secondary-body">{{ client.notes|linebreaksbr }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Projects -->
+            <div class="section">
+                <div class="section-title">📁 Projects ({{ projects.count }})</div>
+                <div class="grid-auto stagger-children">
+                    {% for project in projects %}
+                    <div class="project-card">
+                        <div class="project-card-header">
+                            <div>
+                                <a href="{% url 'project_detail' project.pk %}" class="project-card-name">{{ project.name }}</a>
+                                <div class="project-card-company">{{ project.client.company_name }}</div>
+                            </div>
+                            <span class="badge badge-{{ project.status }}">{{ project.get_status_display }}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ project.progress }}%"></div>
+                        </div>
+                        <div class="progress-text">{{ project.progress }}% complete</div>
+                        <div class="project-card-meta">
+                            {% if project.deadline %}<span>📅 {{ project.deadline|date:"M d, Y" }}</span>{% endif %}
+                            <span>📋 {{ project.tasks.count }} tasks</span>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state empty-state-full">
+                        <p class="text-muted">No projects for this client.</p>
+                        <a href="{% url 'project_create' %}" class="btn btn-primary btn-sm mt-16">Create Project</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Payments -->
+            <div class="section mt-32">
+                <div class="section-title">💳 Payments ({{ payments.count }})</div>
+                <div class="card">
+                    <div class="card-body card-body-flush">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for payment in payments %}
+                                    <tr>
+                                        <td class="table-amount">${{ payment.amount|floatformat:2 }}</td>
+                                        <td>{{ payment.date|date:"M d, Y" }}</td>
+                                        <td><span class="badge badge-{{ payment.status }}">{{ payment.get_status_display }}</span></td>
+                                        <td>{{ payment.description|default:"—" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4" class="empty-cell">No payments recorded</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+{% endblock %}

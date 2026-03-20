@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="sv-contact-hero">
+    <div class="sv-container">
+        <div class="sv-hero-content">
+            <span class="sv-label" style="margin-bottom:var(--space-md);display:block;">Contact</span>
+            <h1 class="sv-heading-xl sv-reveal">Get in <em>touch</em></h1>
+            <p class="sv-hero-subtitle sv-reveal sv-delay-1">
+                Have a question, suggestion, or just want to say hello? We'd love to hear from you.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="sv-section">
+    <div class="sv-container">
+        <div class="sv-contact-grid">
+            <div class="sv-contact-form-card sv-reveal-left">
+                <h2 class="sv-heading-md" style="margin-bottom:var(--space-xl);">Send us a message</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="sv-form-group">
+                        <label>Your Name</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="sv-form-error">{{ form.name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="sv-form-group">
+                        <label>Email Address</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="sv-form-error">{{ form.email.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="sv-form-group">
+                        <label>Message</label>
+                        {{ form.message }}
+                        {% if form.message.errors %}
+                            <div class="sv-form-error">{{ form.message.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="sv-btn sv-btn-accent sv-btn-lg w-full">
+                        Send Message →
+                    </button>
+                </form>
+            </div>
+
+            <div class="sv-contact-info-card sv-reveal-right">
+                <h3 class="sv-heading-sm" style="margin-bottom:var(--space-xl);">Other ways to reach us</h3>
+
+                <div class="sv-contact-info-item">
+                    <div class="sv-contact-info-icon">📧</div>
+                    <div>
+                        <div class="sv-heading-sm" style="font-size:0.95rem;">Email</div>
+                        <div class="sv-body-sm">hello@scholarvault.io</div>
+                    </div>
+                </div>
+
+                <div class="sv-contact-info-item">
+                    <div class="sv-contact-info-icon">💬</div>
+                    <div>
+                        <div class="sv-heading-sm" style="font-size:0.95rem;">Community</div>
+                        <div class="sv-body-sm">Join our Discord for support</div>
+                    </div>
+                </div>
+
+                <div class="sv-contact-info-item">
+                    <div class="sv-contact-info-icon">🐦</div>
+                    <div>
+                        <div class="sv-heading-sm" style="font-size:0.95rem;">Twitter / X</div>
+                        <div class="sv-body-sm">@scholarvault</div>
+                    </div>
+                </div>
+
+                <div class="sv-contact-info-item">
+                    <div class="sv-contact-info-icon">📍</div>
+                    <div>
+                        <div class="sv-heading-sm" style="font-size:0.95rem;">Location</div>
+                        <div class="sv-body-sm">Remote-first, worldwide</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

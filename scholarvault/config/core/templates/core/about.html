@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="sv-about-hero">
+    <div class="sv-container">
+        <div class="sv-hero-content">
+            <span class="sv-label" style="margin-bottom:var(--space-md);display:block;">About us</span>
+            <h1 class="sv-heading-xl sv-reveal">Built by researchers,<br>for <em>researchers</em></h1>
+            <p class="sv-hero-subtitle sv-reveal sv-delay-1">
+                We believe managing research papers should be as elegant as the research itself. ScholarVault was born from the frustration of scattered PDFs and lost notes.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="sv-section sv-section-alt">
+    <div class="sv-container">
+        <div class="sv-about-grid">
+            <div class="sv-reveal-left">
+                <span class="sv-label" style="color:var(--accent);margin-bottom:var(--space-md);display:block;">Our Mission</span>
+                <h2 class="sv-heading-md" style="margin-bottom:var(--space-lg);">Bringing clarity to the chaos of academic research</h2>
+                <p class="sv-body" style="margin-bottom:var(--space-lg);">
+                    Every researcher knows the struggle: hundreds of PDFs across folders, emails, and drives. Important annotations lost in the shuffle. Hours spent looking for that one paper you read last month.
+                </p>
+                <p class="sv-body" style="margin-bottom:var(--space-lg);">
+                    ScholarVault changes that. We've built a platform that gives researchers a single, beautiful home for their entire paper library. Upload, organize with tags and categories, take notes, and find anything in seconds.
+                </p>
+                <p class="sv-body">
+                    Our goal is simple: let researchers spend less time managing files and more time making discoveries.
+                </p>
+            </div>
+            <div class="sv-about-image sv-reveal-right">
+                🎓
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sv-section">
+    <div class="sv-container">
+        <div class="sv-section-header sv-reveal">
+            <span class="sv-label">By the numbers</span>
+            <h2 class="sv-heading-lg">Growing every day</h2>
+        </div>
+
+        <div class="sv-stats-grid">
+            <div class="sv-stat sv-reveal sv-delay-1">
+                <div class="sv-stat-number" data-count="12000" data-suffix="+">0</div>
+                <div class="sv-stat-label">Papers Managed</div>
+            </div>
+            <div class="sv-stat sv-reveal sv-delay-2">
+                <div class="sv-stat-number" data-count="3500" data-suffix="+">0</div>
+                <div class="sv-stat-label">Researchers</div>
+            </div>
+            <div class="sv-stat sv-reveal sv-delay-3">
+                <div class="sv-stat-number" data-count="85" data-suffix="+">0</div>
+                <div class="sv-stat-label">Universities</div>
+            </div>
+            <div class="sv-stat sv-reveal sv-delay-4">
+                <div class="sv-stat-number" data-count="24" data-suffix="/7">0</div>
+                <div class="sv-stat-label">Available</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sv-section sv-section-alt">
+    <div class="sv-container">
+        <div class="sv-cta sv-reveal-scale">
+            <div class="sv-cta-content">
+                <h2>Join our community<br>of researchers</h2>
+                <p>Start organizing your research papers today. It's free and takes less than a minute.</p>
+                <a href="{% url 'signup' %}" class="sv-btn sv-btn-white sv-btn-lg">Get Started Free →</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

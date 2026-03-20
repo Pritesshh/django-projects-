@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SyncFit — Track. Build. Conquer.{% endblock %}
+
+{% block body %}
+
+<!-- Hero Section -->
+<section class="landing-hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      ⚡ Fitness + Habits — All-in-one
+    </div>
+    <h1 class="hero-title">
+      Your body.<br>
+      Your <span class="accent">discipline</span>.<br>
+      Your results.
+    </h1>
+    <p class="hero-desc">
+      SyncFit combines workout tracking, habit building, and achievement systems
+      into one powerful, distraction-free platform. No excuses. Pure progress.
+    </p>
+    <div class="hero-actions">
+      <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">
+        Get Started Free
+      </a>
+      <a href="{% url 'login' %}" class="btn btn-secondary btn-lg">
+        Sign In
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="landing-features">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="page-title" style="font-size:var(--text-3xl);">Everything you need to level up</h2>
+      <p class="page-subtitle" style="max-width:560px;margin:var(--space-3) auto 0;">
+        From planning workouts to tracking daily habits, SyncFit keeps you on course.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animate-slide-up animate-slide-up-1">
+        <div class="feature-icon" style="background:var(--color-accent-soft);">🏋️</div>
+        <h3 class="feature-title">Workout Tracking</h3>
+        <p class="feature-desc">
+          Plan workouts on a calendar, log sets and reps, track volume, and time your sessions with a built-in timer.
+        </p>
+      </div>
+
+      <div class="feature-card animate-slide-up animate-slide-up-2">
+        <div class="feature-icon" style="background:var(--color-cyan-soft);">✅</div>
+        <h3 class="feature-title">Habit Building</h3>
+        <p class="feature-desc">
+          Create daily habits, check them off, and watch your streaks grow. Build the discipline that transforms results.
+        </p>
+      </div>
+
+      <div class="feature-card animate-slide-up animate-slide-up-3">
+        <div class="feature-icon" style="background:var(--color-purple-soft);">🏆</div>
+        <h3 class="feature-title">Achievements</h3>
+        <p class="feature-desc">
+          Unlock achievements as you hit milestones — from your first workout to becoming an Iron Legend.
+        </p>
+      </div>
+
+      <div class="feature-card animate-slide-up animate-slide-up-4">
+        <div class="feature-icon" style="background:var(--color-orange-soft);">🔥</div>
+        <h3 class="feature-title">Streak System</h3>
+        <p class="feature-desc">
+          Track workout and habit streaks. Consistency is the key, and SyncFit makes it visible and motivating.
+        </p>
+      </div>
+
+      <div class="feature-card animate-slide-up animate-slide-up-5">
+        <div class="feature-icon" style="background:var(--color-success-soft);">📅</div>
+        <h3 class="feature-title">Calendar View</h3>
+        <p class="feature-desc">
+          Visualize your month at a glance with workout plans, completed sessions, and habit indicators.
+        </p>
+      </div>
+
+      <div class="feature-card animate-slide-up animate-slide-up-6">
+        <div class="feature-icon" style="background:var(--color-info-soft);">📊</div>
+        <h3 class="feature-title">Smart Levels</h3>
+        <p class="feature-desc">
+          Set your level — Beginner, Intermediate, or Advanced — to get appropriate exercise targets and recommendations.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="landing-stats">
+  <div class="container">
+    <div class="stats-row">
+      <div class="landing-stat">
+        <div class="landing-stat-value">100%</div>
+        <div class="landing-stat-label">Focus</div>
+      </div>
+      <div class="landing-stat">
+        <div class="landing-stat-value">0</div>
+        <div class="landing-stat-label">Distractions</div>
+      </div>
+      <div class="landing-stat">
+        <div class="landing-stat-value">18+</div>
+        <div class="landing-stat-label">Achievements</div>
+      </div>
+      <div class="landing-stat">
+        <div class="landing-stat-value">∞</div>
+        <div class="landing-stat-label">Motivation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:var(--space-16) 0;text-align:center;">
+  <div class="container container-sm">
+    <h2 class="page-title" style="font-size:var(--text-3xl);margin-bottom:var(--space-4);">
+      Start your journey today
+    </h2>
+    <p class="page-subtitle" style="margin-bottom:var(--space-8);">
+      Free. No credit card. Just pure results.
+    </p>
+    <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">
+      Create Account
+    </a>
+  </div>
+</section>
+
+{% endblock %}

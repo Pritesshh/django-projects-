@@ -1,0 +1,99 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}My Papers{% endblock %}
+
+{% block content %}
+<div class="sv-page-header">
+    <div>
+        <h1 class="sv-page-title">My Papers</h1>
+        <p class="sv-page-subtitle">{{ papers.count }} paper{{ papers.count|pluralize }} in your library</p>
+    </div>
+    <a href="{% url 'upload' %}" class="sv-btn sv-btn-accent">
+        ⬆️ Upload Paper
+    </a>
+</div>
+
+<!-- Search & Filters -->
+<div class="sv-search-bar">
+    <form method="get" class="sv-search-input-wrap">
+        <input type="text" name="q" value="{{ query }}" class="sv-input" placeholder="Search papers by title, author, or abstract...">
+    </form>
+
+    <div class="sv-filter-pills">
+        <a href="{% url 'library' %}" class="sv-filter-pill {% if not tag_filter and not cat_filter %}active{% endif %}">All</a>
+        {% for tag in tags %}
+            <a href="{% url 'library' %}?tag={{ tag.name }}" class="sv-filter-pill {% if tag_filter == tag.name %}active{% endif %}">
+                {{ tag.name }}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Sort -->
+<div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-xl);align-items:center;">
+    <span class="sv-body-sm" style="margin-right:var(--space-sm);">Sort by:</span>
+    <a href="{% url 'library' %}?q={{ query }}&tag={{ tag_filter }}&sort=-created_at" class="sv-filter-pill {% if sort == '-created_at' %}active{% endif %}">Newest</a>
+    <a href="{% url 'library' %}?q={{ query }}&tag={{ tag_filter }}&sort=created_at" class="sv-filter-pill {% if sort == 'created_at' %}active{% endif %}">Oldest</a>
+    <a href="{% url 'library' %}?q={{ query }}&tag={{ tag_filter }}&sort=title" class="sv-filter-pill {% if sort == 'title' %}active{% endif %}">Title A-Z</a>
+    <a href="{% url 'library' %}?q={{ query }}&tag={{ tag_filter }}&sort=-year" class="sv-filter-pill {% if sort == '-year' %}active{% endif %}">Year ↓</a>
+</div>
+
+<!-- Papers Grid -->
+{% if papers %}
+    <div class="sv-papers-grid">
+        {% for paper in papers %}
+            <div class="sv-paper-card">
+                <div class="sv-paper-card-top">
+                    <div class="sv-paper-card-icon">📄</div>
+                    <h3><a href="{% url 'paper_detail' paper.pk %}">{{ paper.title }}</a></h3>
+                </div>
+
+                <div class="sv-paper-card-meta">
+                    <span>👤 {{ paper.author }}</span>
+                    <span>📅 {{ paper.year }}</span>
+                    {% if paper.category %}
+                        <span>📁 {{ paper.category.name }}</span>
+                    {% endif %}
+                </div>
+
+                {% if paper.abstract %}
+                    <p class="sv-body-sm" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:var(--space-md);">
+                        {{ paper.abstract }}
+                    </p>
+                {% endif %}
+
+                <div class="sv-paper-card-tags">
+                    {% for tag in paper.tags.all %}
+                        <span class="sv-tag">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="sv-card">
+        <div class="sv-empty">
+            <div class="sv-empty-icon">📄</div>
+            <h3>
+                {% if query or tag_filter %}
+                    No papers found
+                {% else %}
+                    Your library is empty
+                {% endif %}
+            </h3>
+            <p>
+                {% if query or tag_filter %}
+                    Try adjusting your search or filters.
+                {% else %}
+                    Upload your first research paper to build your library.
+                {% endif %}
+            </p>
+            {% if not query and not tag_filter %}
+                <a href="{% url 'upload' %}" class="sv-btn sv-btn-accent sv-btn-sm">Upload Paper</a>
+            {% else %}
+                <a href="{% url 'library' %}" class="sv-btn sv-btn-ghost sv-btn-sm">Clear Filters</a>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

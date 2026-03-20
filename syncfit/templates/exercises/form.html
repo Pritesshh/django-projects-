@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if editing %}Edit Exercise{% else %}Add Exercise{% endif %} — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <h1 class="page-title animate-slide-up">
+      {% if editing %}✏️ Edit Exercise{% else %}➕ New Exercise{% endif %}
+    </h1>
+    <a href="{% url 'exercise_list' %}" class="btn btn-ghost animate-slide-up">← Back</a>
+  </div>
+</div>
+
+<div class="card animate-slide-up animate-slide-up-1" style="max-width:640px;">
+  {% if form.errors %}
+  <div class="form-errors-list">
+    <ul>
+      {% for field in form %}
+        {% for error in field.errors %}
+          <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="id_name" class="form-label">Exercise Name</label>
+      {{ form.name }}
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_muscle_group" class="form-label">Muscle Group</label>
+        {{ form.muscle_group }}
+      </div>
+      <div class="form-group">
+        <label for="id_unit" class="form-label">Unit</label>
+        {{ form.unit }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="id_equipment" class="form-label">Equipment (optional)</label>
+      {{ form.equipment }}
+    </div>
+
+    <div class="form-group">
+      <label for="id_notes" class="form-label">Notes (optional)</label>
+      {{ form.notes }}
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="card-title" style="font-size:var(--text-base);">Recommended Weight by Level (kg)</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_recommended_weight_beginner" class="form-label">🌱 Beginner</label>
+        {{ form.recommended_weight_beginner }}
+      </div>
+      <div class="form-group">
+        <label for="id_recommended_weight_intermediate" class="form-label">🔥 Intermediate</label>
+        {{ form.recommended_weight_intermediate }}
+      </div>
+      <div class="form-group">
+        <label for="id_recommended_weight_advanced" class="form-label">⚡ Advanced</label>
+        {{ form.recommended_weight_advanced }}
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-6">
+      <button type="submit" class="btn btn-primary">
+        {% if editing %}Save Changes{% else %}Create Exercise{% endif %}
+      </button>
+      <a href="{% url 'exercise_list' %}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

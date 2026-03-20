@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}Select Seats — {{ transport.name }}{% endblock %}
+
+{% block content %}
+<div class="seat-page">
+  <div class="container">
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step active">
+        <span class="step-number">1</span>
+        <span class="step-label">Seats</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-label">Passengers</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-label">Confirmation</span>
+      </div>
+    </div>
+
+    <form method="POST" action="{% url 'bookings:seat_selection' transport.pk %}">
+      {% csrf_token %}
+      <div id="selected-seats-input"></div>
+
+      <div class="seat-layout">
+        <!-- Seat Map -->
+        <div class="seat-map-container">
+          <div class="seat-map-header">
+            <h2>Choose Your Seats</h2>
+            <p style="color: var(--text-secondary); font-size:0.9rem;">
+              {{ transport.name }} · {{ transport.source }} → {{ transport.destination }}
+            </p>
+          </div>
+
+          <div class="seat-legend">
+            <div class="seat-legend-item">
+              <div class="seat-legend-box available"></div>
+              Available
+            </div>
+            <div class="seat-legend-item">
+              <div class="seat-legend-box selected"></div>
+              Selected
+            </div>
+            <div class="seat-legend-item">
+              <div class="seat-legend-box booked"></div>
+              Booked
+            </div>
+          </div>
+
+          <!-- Column Labels -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr 40px 1fr 1fr; gap:8px; max-width:360px; margin:0 auto 12px; text-align:center;">
+            <span style="font-size:0.72rem; color: var(--text-muted); font-weight:600;">A</span>
+            <span style="font-size:0.72rem; color: var(--text-muted); font-weight:600;">B</span>
+            <span></span>
+            <span style="font-size:0.72rem; color: var(--text-muted); font-weight:600;">C</span>
+            <span style="font-size:0.72rem; color: var(--text-muted); font-weight:600;">D</span>
+          </div>
+
+          <div class="seat-grid">
+            {% for row in seat_grid %}
+            <div class="seat-row">
+              {% for seat in row %}
+                {% if seat %}
+                  {% if forloop.counter == 3 %}
+                    </div><!-- close before aisle -->
+                  {% endif %}
+
+                  <div class="seat {{ seat.status|lower }}"
+                       data-id="{{ seat.id }}"
+                       data-number="{{ seat.number }}"
+                       data-price="{{ seat.price }}"
+                       title="Seat {{ seat.number }} — ₹{{ seat.price }}">
+                    {{ seat.number }}
+                  </div>
+
+                  {% if forloop.counter == 2 %}
+                    <div class="aisle">{{ forloop.parentloop.counter }}</div>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Summary Sidebar -->
+        <div class="seat-summary">
+          <h3>Booking Summary</h3>
+
+          <div class="summary-item">
+            <span class="label">Transport</span>
+            <span class="value">{{ transport.name }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Route</span>
+            <span class="value">{{ transport.source }} → {{ transport.destination }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Date</span>
+            <span class="value">{{ transport.date|date:"d M Y" }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Departure</span>
+            <span class="value">{{ transport.departure_time|time:"H:i" }}</span>
+          </div>
+
+          <div style="margin-top:20px;">
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:600; margin-bottom:8px;">
+              Selected Seats (<span id="seat-count">0</span>)
+            </div>
+            <div id="selected-seats-display">
+              <span style="color: var(--text-muted); font-size: 0.85rem;">No seats selected</span>
+            </div>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="total-price">₹0</span>
+          </div>
+
+          <div style="margin-top:24px;">
+            <button type="submit" id="continue-btn" class="btn btn-primary btn-block btn-lg" disabled style="opacity:0.5;">
+              Continue →
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

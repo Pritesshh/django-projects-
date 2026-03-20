@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed — {{ booking.booking_id }}{% endblock %}
+
+{% block content %}
+<div class="confirmation-page">
+  <div class="container">
+    <div class="ticket-container">
+      <!-- Success Message -->
+      <div class="ticket-success">
+        <div class="checkmark">✓</div>
+        <h1>Booking Confirmed!</h1>
+        <p>Your ticket has been booked successfully. Have a safe journey!</p>
+      </div>
+
+      <!-- Ticket Card -->
+      <div class="ticket">
+        <div class="ticket-header">
+          <span class="brand">✈ TravelVista</span>
+          <span class="booking-id">{{ booking.booking_id }}</span>
+        </div>
+
+        <div class="ticket-body">
+          <div class="ticket-route">
+            <div class="ticket-point">
+              <div class="city">{{ booking.transport.source }}</div>
+              <div class="time">{{ booking.transport.departure_time|time:"H:i" }}</div>
+            </div>
+
+            <div class="ticket-plane">
+              {% if booking.transport.transport_type == 'FLIGHT' %}✈️{% elif booking.transport.transport_type == 'TRAIN' %}🚆{% else %}🚌{% endif %}
+            </div>
+
+            <div class="ticket-point">
+              <div class="city">{{ booking.transport.destination }}</div>
+              <div class="time">{{ booking.transport.arrival_time|time:"H:i" }}</div>
+            </div>
+          </div>
+
+          <div class="ticket-details">
+            <div class="ticket-detail-item">
+              <div class="label">Transport</div>
+              <div class="value">{{ booking.transport.name }}</div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="label">Date</div>
+              <div class="value">{{ booking.transport.date|date:"d M Y" }}</div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="label">Duration</div>
+              <div class="value">{{ booking.transport.duration }}</div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="label">Type</div>
+              <div class="value">{{ booking.transport.transport_type }}</div>
+            </div>
+
+            {% if booking.transport.transport_type == 'TRAIN' %}
+            <div class="ticket-detail-item">
+              <div class="label">Train #</div>
+              <div class="value">{{ booking.transport.train_number }}</div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="label">Platform</div>
+              <div class="value">{{ booking.transport.platform_number }}</div>
+            </div>
+            {% elif booking.transport.transport_type == 'FLIGHT' %}
+            <div class="ticket-detail-item">
+              <div class="label">Flight #</div>
+              <div class="value">{{ booking.transport.flight_number }}</div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="label">Terminal / Gate</div>
+              <div class="value">T{{ booking.transport.terminal_number }} / {{ booking.transport.gate_number }}</div>
+            </div>
+            {% elif booking.transport.transport_type == 'BUS' %}
+            <div class="ticket-detail-item">
+              <div class="label">Bus Type</div>
+              <div class="value">{{ booking.transport.bus_type }}</div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="label">Boarding</div>
+              <div class="value">{{ booking.transport.boarding_point }}</div>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="ticket-passengers">
+            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:600; margin-bottom:12px;">
+              Passengers
+            </div>
+            {% for p in passengers %}
+            <div class="ticket-passenger">
+              <span class="name">{{ p.name }} ({{ p.get_gender_display }}, {{ p.age }})</span>
+              <span class="seat">Seat {{ p.seat.seat_number }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="ticket-footer">
+          <div class="total">₹{{ booking.total_amount|floatformat:0 }}</div>
+          <div class="status">{{ booking.status }}</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex; gap:12px; margin-top:32px; justify-content:center;">
+        <button onclick="downloadTicket()" class="btn btn-secondary btn-lg">
+          📥 Download Ticket
+        </button>
+        <a href="{% url 'accounts:dashboard' %}" class="btn btn-primary btn-lg">
+          Go to Dashboard →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

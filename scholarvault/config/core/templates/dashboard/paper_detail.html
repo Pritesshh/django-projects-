@@ -1,0 +1,117 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}{{ paper.title }}{% endblock %}
+
+{% block content %}
+<!-- Paper Header -->
+<div class="sv-paper-detail-header">
+    <div class="sv-paper-detail-info">
+        <a href="{% url 'library' %}" class="sv-body-sm" style="color:var(--accent);font-weight:600;display:inline-block;margin-bottom:var(--space-md);">
+            ← Back to Library
+        </a>
+        <h1 class="sv-page-title" style="margin-bottom:var(--space-sm);">{{ paper.title }}</h1>
+        <div class="sv-paper-detail-meta">
+            <span class="sv-paper-detail-meta-item">👤 <strong>{{ paper.author }}</strong></span>
+            <span class="sv-paper-detail-meta-item">📅 <strong>{{ paper.year }}</strong></span>
+            {% if paper.category %}
+                <span class="sv-paper-detail-meta-item">📁 <strong>{{ paper.category.name }}</strong></span>
+            {% endif %}
+            <span class="sv-paper-detail-meta-item">🕐 Added {{ paper.created_at|date:"M d, Y" }}</span>
+        </div>
+        {% if paper.tags.all %}
+            <div style="display:flex;gap:var(--space-xs);margin-top:var(--space-md);flex-wrap:wrap;">
+                {% for tag in paper.tags.all %}
+                    <span class="sv-tag">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    <div class="sv-paper-detail-actions">
+        <a href="{% url 'paper_edit' paper.pk %}" class="sv-btn sv-btn-ghost sv-btn-sm">✏️ Edit</a>
+        {% if paper.pdf_file %}
+            <a href="{{ paper.pdf_file.url }}" download class="sv-btn sv-btn-accent sv-btn-sm">⬇️ Download</a>
+        {% endif %}
+        <form method="post" action="{% url 'paper_delete' paper.pk %}" style="display:inline;" onsubmit="return confirm('Delete this paper?');">
+            {% csrf_token %}
+            <button type="submit" class="sv-btn sv-btn-danger sv-btn-sm">🗑️</button>
+        </form>
+    </div>
+</div>
+
+<div class="sv-paper-detail-grid">
+    <!-- Main Content -->
+    <div>
+        <!-- Abstract -->
+        {% if paper.abstract %}
+            <div class="sv-card" style="margin-bottom:var(--space-xl);">
+                <div class="sv-card-header">
+                    <h3 class="sv-card-title">Abstract</h3>
+                </div>
+                <div class="sv-card-body">
+                    <p class="sv-body">{{ paper.abstract }}</p>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- PDF Preview -->
+        <div class="sv-card">
+            <div class="sv-card-header">
+                <h3 class="sv-card-title">PDF Preview</h3>
+            </div>
+            <div class="sv-card-body" style="padding:0;">
+                {% if paper.pdf_file %}
+                    <iframe src="{{ paper.pdf_file.url }}" class="sv-pdf-preview" style="border:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);width:100%;"></iframe>
+                {% else %}
+                    <div class="sv-pdf-placeholder">
+                        <div class="sv-pdf-placeholder-icon">📄</div>
+                        <p>No PDF file uploaded</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Sidebar -->
+    <div>
+        <div class="sv-card" style="position:sticky;top:var(--space-xl);">
+            <div class="sv-card-header">
+                <h3 class="sv-card-title">📝 Notes ({{ notes.count }})</h3>
+            </div>
+            <div class="sv-card-body">
+                <!-- Add Note Form -->
+                <form method="post" style="margin-bottom:var(--space-xl);">
+                    {% csrf_token %}
+                    <div class="sv-form-group">
+                        {{ note_form.content }}
+                    </div>
+                    <button type="submit" class="sv-btn sv-btn-accent sv-btn-sm w-full">Add Note</button>
+                </form>
+
+                <!-- Notes List -->
+                {% if notes %}
+                    <div class="sv-notes-list">
+                        {% for note in notes %}
+                            <div class="sv-note-item">
+                                <div class="sv-note-content">{{ note.content }}</div>
+                                <div class="sv-note-meta">
+                                    <span>{{ note.created_at|date:"M d, Y H:i" }}</span>
+                                    <form method="post" action="{% url 'delete_note' note.pk %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="sv-btn sv-btn-ghost sv-btn-sm" style="padding:2px 8px;font-size:0.72rem;" onclick="return confirm('Delete this note?');">
+                                            🗑️
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="sv-empty" style="padding:var(--space-lg);">
+                        <p class="sv-body-sm">No notes yet. Add your first note above.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

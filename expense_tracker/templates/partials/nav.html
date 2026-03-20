@@ -1,0 +1,23 @@
+{% load static %}
+<nav class="navbar">
+  <div class="container nav-wrap">
+    <a href="{% url 'home' %}" class="logo">
+      <span class="logo-box">S</span> Spendly
+    </a>
+
+    <div class="nav-links">
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'expense_add' %}">+ Add</a>
+
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-outline">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Sign In</a>
+        <a href="{% url 'signup' %}" class="btn btn-sm">Get Started</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>

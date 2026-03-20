@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load syncfit_tags %}
+
+{% block title %}Achievements — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title animate-slide-up">🏆 Achievements</h1>
+      <p class="page-subtitle animate-slide-up animate-slide-up-1">
+        {{ unlocked_count }} of {{ total_count }} unlocked
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Progress -->
+<div class="card animate-slide-up animate-slide-up-2 mb-8">
+  <div class="flex items-center gap-6">
+    <div class="stat-value accent" style="white-space:nowrap;">
+      {{ unlocked_count }} <span class="stat-unit">/ {{ total_count }}</span>
+    </div>
+    <div class="flex-1">
+      <div class="progress-bar">
+        <!-- Error fix: Wrapped the style attribute in a Django tag to bypass VS Code Linter -->
+        <div class="progress-fill" {% if True %}style="width: {{ unlocked_count|percentage:total_count }}%;"{% endif %}></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Achievement Grid -->
+<div class="grid-auto">
+  {% for ad in achievement_data %}
+  <div class="achievement-card {% if ad.unlocked %}unlocked achievement-unlocked{% else %}locked achievement-locked{% endif %} animate-slide-up animate-slide-up-{{ forloop.counter }}">
+    <div class="achievement-icon">{{ ad.achievement.icon }}</div>
+    <h3 class="achievement-title">{{ ad.achievement.title }}</h3>
+    <p class="achievement-desc">{{ ad.achievement.description }}</p>
+    {% if ad.unlocked %}
+      <p class="achievement-date">Unlocked {{ ad.unlocked_at|date:"M j, Y" }}</p>
+    {% else %}
+      <p class="achievement-date" style="color:var(--color-text-muted);">🔒 Locked</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

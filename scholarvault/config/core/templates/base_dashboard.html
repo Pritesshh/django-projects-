@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} — ScholarVault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <div class="sv-dashboard">
+        <!-- Sidebar -->
+        <aside class="sv-sidebar">
+            <div class="sv-sidebar-header">
+                <a href="{% url 'landing' %}" class="sv-logo">
+                    <div class="sv-logo-icon" style="width:30px;height:30px;font-size:0.85rem;">📚</div>
+                    ScholarVault
+                </a>
+            </div>
+
+            <nav class="sv-sidebar-nav">
+                <div class="sv-sidebar-section">
+                    <div class="sv-sidebar-section-title">Main</div>
+                    <a href="{% url 'dashboard' %}" class="sv-sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        <span class="sv-sidebar-icon">📊</span>
+                        Dashboard
+                    </a>
+                    <a href="{% url 'library' %}" class="sv-sidebar-link {% if request.resolver_match.url_name == 'library' %}active{% endif %}">
+                        <span class="sv-sidebar-icon">📄</span>
+                        My Papers
+                    </a>
+                    <a href="{% url 'upload' %}" class="sv-sidebar-link {% if request.resolver_match.url_name == 'upload' %}active{% endif %}">
+                        <span class="sv-sidebar-icon">⬆️</span>
+                        Upload Paper
+                    </a>
+                </div>
+
+                <div class="sv-sidebar-section">
+                    <div class="sv-sidebar-section-title">Organize</div>
+                    <a href="{% url 'tags' %}" class="sv-sidebar-link {% if request.resolver_match.url_name == 'tags' %}active{% endif %}">
+                        <span class="sv-sidebar-icon">🏷️</span>
+                        Tags & Categories
+                    </a>
+                </div>
+
+                <div class="sv-sidebar-section">
+                    <div class="sv-sidebar-section-title">Account</div>
+                    <a href="{% url 'profile' %}" class="sv-sidebar-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                        <span class="sv-sidebar-icon">👤</span>
+                        Profile
+                    </a>
+                    <a href="{% url 'logout' %}" class="sv-sidebar-link">
+                        <span class="sv-sidebar-icon">🚪</span>
+                        Log Out
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sv-sidebar-footer">
+                <div class="sv-sidebar-user">
+                    <div class="sv-sidebar-avatar">
+                        {{ user.username.0|upper }}
+                    </div>
+                    <div class="sv-sidebar-user-info">
+                        <div class="sv-sidebar-user-name">{{ user.username }}</div>
+                        <div class="sv-sidebar-user-email">{{ user.email }}</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="sv-main">
+            <!-- Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="sv-alert sv-alert-{{ message.tags }}">
+                        {% if message.tags == 'success' %}✓{% elif message.tags == 'error' %}✕{% else %}ℹ{% endif %}
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Mobile sidebar toggle -->
+    <button class="sv-sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

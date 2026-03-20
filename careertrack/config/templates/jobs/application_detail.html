@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ application.job_title }} - CareerTrack{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+    <div class="detail-header">
+        <div class="detail-title-group">
+            <h1>{{ application.job_title }}</h1>
+            <p class="detail-company">at {{ application.get_company_display }}</p>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{% url 'edit_job' application.pk %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'delete_job' application.pk %}" class="btn btn-danger">Delete</a>
+            <a href="{% url 'applications_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+
+    <div class="detail-container">
+        <div class="detail-main">
+            <div class="detail-card">
+                <h2>Job Details</h2>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Job Category</label>
+                        <p>{{ application.get_category_display }}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Location</label>
+                        <p>{{ application.location }}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Salary Range</label>
+                        <p>{{ application.salary_range|default:"Not specified" }}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Job Link</label>
+                        <p>
+                            {% if application.job_link %}
+                                <a href="{{ application.job_link }}" target="_blank" class="external-link">View Job Post →</a>
+                            {% else %}
+                                <span class="text-muted">Not provided</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h2>Application Timeline</h2>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Date Applied</label>
+                        <p>{{ application.date_applied|date:"F d, Y" }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Current Status</label>
+                        <p>
+                            <span class="status-badge status-{{ application.status }}">
+                                {{ application.get_status_display }}
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Next Interview</label>
+                        <p>
+                            {% if application.next_interview_date %}
+                                {{ application.next_interview_date|date:"F d, Y" }}
+                            {% else %}
+                                <span class="text-muted">Not scheduled</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {% if application.recruiter_name or application.recruiter_email %}
+            <div class="detail-card">
+                <h2>Recruiter Information</h2>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Recruiter Name</label>
+                        <p>{{ application.recruiter_name|default:"Not provided" }}</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Recruiter Email</label>
+                        <p>
+                            {% if application.recruiter_email %}
+                                <a href="mailto:{{ application.recruiter_email }}">{{ application.recruiter_email }}</a>
+                            {% else %}
+                                <span class="text-muted">Not provided</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if application.notes %}
+            <div class="detail-card">
+                <h2>Notes</h2>
+                <div class="notes-content">{{ application.notes }}</div>
+            </div>
+            {% endif %}
+
+            {% if application.resume %}
+            <div class="detail-card">
+                <h2>Resume</h2>
+                <div class="resume-section">
+                    <div class="resume-item">
+                        <span class="resume-icon">📄</span>
+                        <div class="resume-info">
+                            <p class="resume-name">{{ application.resume.name|slice:"-30:" }}</p>
+                            <p class="resume-date">Uploaded on {{ application.updated_at|date:"F d, Y" }}</p>
+                        </div>
+                        <a href="{{ application.resume.url }}" class="btn btn-secondary" download>Download</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="detail-sidebar">
+            <div class="detail-card">
+                <h2>Status History</h2>
+                <div class="timeline">
+                    <div class="timeline-item active">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <p class="timeline-status">{{ application.get_status_display }}</p>
+                            <p class="timeline-date">{{ application.updated_at|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h2>Application Info</h2>
+                <div class="meta-list">
+                    <div class="meta-item">
+                        <span class="meta-label">Date Applied:</span>
+                        <span class="meta-value">{{ application.date_applied|date:"M d, Y" }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Last Updated:</span>
+                        <span class="meta-value">{{ application.updated_at|date:"M d, Y" }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Created:</span>
+                        <span class="meta-value">{{ application.created_at|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

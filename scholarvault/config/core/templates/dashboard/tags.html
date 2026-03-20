@@ -1,0 +1,106 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Tags & Categories{% endblock %}
+
+{% block content %}
+<div class="sv-page-header">
+  <div>
+    <h1 class="sv-page-title">Tags & Categories</h1>
+    <p class="sv-page-subtitle">Organize your research library</p>
+  </div>
+</div>
+
+<div class="sv-grid-2">
+  <!-- Categories -->
+  <div>
+    <div class="sv-card" style="margin-bottom:var(--space-xl);">
+      <div class="sv-card-header">
+        <h3 class="sv-card-title">📁 Categories</h3>
+      </div>
+      <div class="sv-card-body">
+        <form method="post" style="margin-bottom:var(--space-xl);">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_category">
+
+          <div class="sv-form-group">
+            <label>New Category Name</label>
+            <input type="text" name="name" class="sv-input" placeholder="e.g., Machine Learning" required>
+          </div>
+
+          <div class="sv-form-group">
+            <label>Description (optional)</label>
+            <input type="text" name="description" class="sv-input" placeholder="Brief description">
+          </div>
+
+          <button type="submit" class="sv-btn sv-btn-accent sv-btn-sm">Add Category</button>
+        </form>
+
+        {% if categories %}
+          <div class="sv-categories-grid" style="grid-template-columns:1fr;">
+            {% for category in categories %}
+              <div class="sv-category-card">
+                <h3>{{ category.name }}</h3>
+                {% if category.description %}
+                  <p>{{ category.description }}</p>
+                {% endif %}
+                <div class="sv-category-count">
+                  {{ category.paper_count }} paper{{ category.paper_count|pluralize }}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="sv-empty" style="padding:var(--space-lg);">
+            <p class="sv-body-sm">No categories yet. Create one above.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Tags -->
+  <div>
+    <div class="sv-card">
+      <div class="sv-card-header">
+        <h3 class="sv-card-title">🏷️ Tags</h3>
+      </div>
+      <div class="sv-card-body">
+        <form method="post" style="margin-bottom:var(--space-xl);">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_tag">
+
+          <div class="sv-form-row">
+            <div class="sv-form-group">
+              <label>Tag Name</label>
+              <input type="text" name="name" class="sv-input" placeholder="e.g., transformer" required>
+            </div>
+
+            <div class="sv-form-group">
+              <label>Color</label>
+              <input type="color" name="color" value="#6C5CE7" class="sv-input" style="height:42px;padding:4px;">
+            </div>
+          </div>
+
+          <button type="submit" class="sv-btn sv-btn-accent sv-btn-sm">Add Tag</button>
+        </form>
+
+        {% if tags %}
+          <div class="sv-tags-grid">
+            {% for tag in tags %}
+              <a href="{% url 'library' %}?tag={{ tag.name|urlencode }}" class="sv-tag-chip">
+                <span class="sv-color-dot" data-color="{{ tag.color }}"></span>
+                {{ tag.name }}
+                <span class="sv-tag-count">{{ tag.paper_count }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="sv-empty" style="padding:var(--space-lg);">
+            <p class="sv-body-sm">No tags yet. Create one above or add tags when uploading papers.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

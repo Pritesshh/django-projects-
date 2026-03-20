@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Application - CareerTrack{% endblock %}
+
+{% block content %}
+<div class="delete-page">
+    <div class="delete-container">
+        <div class="delete-card">
+            <div class="delete-icon">⚠️</div>
+            <h1>Delete Application?</h1>
+            <p>You're about to permanently delete the application for:</p>
+            <p class="delete-job"><strong>{{ application.job_title }}</strong> at <strong>{{ application.get_company_display }}</strong></p>
+
+            <p class="warning-text">This action cannot be undone.</p>
+
+            <form method="POST" class="delete-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-lg">Yes, Delete Application</button>
+                <a href="{% url 'job_detail' application.pk %}" class="btn btn-secondary btn-lg">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load syncfit_tags %}
+
+{% block title %}{{ view_date|date:"M j, Y" }} — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title animate-slide-up">
+        📋 {{ view_date|date:"l, F j, Y" }}
+      </h1>
+      <p class="page-subtitle animate-slide-up animate-slide-up-1">
+        {{ planned_count }} planned · {{ completed_count }} completed · {{ pending_count }} pending
+      </p>
+    </div>
+    <div class="flex gap-3 animate-slide-up animate-slide-up-1">
+      <a href="{% url 'plan_workout' view_date.year view_date.month view_date.day %}" class="btn btn-primary">
+        + Plan Workout
+      </a>
+      <a href="{% url 'workout_calendar' %}?year={{ view_date.year }}&month={{ view_date.month }}" class="btn btn-ghost">
+        ← Calendar
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Planned Workouts -->
+<section class="day-section animate-slide-up animate-slide-up-2">
+  <div class="day-section-header">
+    <h2 class="section-title" style="margin-bottom:0;">🏋️ Workout Plan</h2>
+    <div class="flex gap-2">
+      <span class="badge badge-success">{{ completed_count }} done</span>
+      <span class="badge badge-warning">{{ pending_count }} pending</span>
+    </div>
+  </div>
+
+  {% if plan_items %}
+    {% for item in plan_items %}
+    <div class="plan-item-card {% if item.status == 'completed' %}completed{% endif %}">
+      <div class="plan-item-info">
+        <div class="plan-item-name">
+          {% if item.status == 'completed' %}✅{% else %}⬜{% endif %}
+          {{ item.exercise.name }}
+        </div>
+        <div class="plan-item-details">
+          {{ item.target_sets }} sets × {{ item.target_reps }} {{ item.exercise.get_unit_display }}
+          {% if item.target_weight %} @ {{ item.target_weight|floatformat:1 }}kg{% endif %}
+          · {{ item.exercise.get_muscle_group_display }}
+        </div>
+      </div>
+      <div class="plan-item-actions">
+        {% if item.status == 'planned' %}
+        <form method="post" action="{% url 'complete_plan_item' item.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-success btn-sm">Complete</button>
+        </form>
+        {% else %}
+        <form method="post" action="{% url 'uncomplete_plan_item' item.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm">Undo</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{% url 'delete_plan_item' item.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--color-error);">×</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p class="empty-title">No workouts planned</p>
+        <p class="empty-desc">Add exercises to your plan for this day.</p>
+        <a href="{% url 'plan_workout' view_date.year view_date.month view_date.day %}" class="btn btn-primary">+ Plan Workout</a>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<!-- Sessions -->
+<section class="day-section animate-slide-up animate-slide-up-3">
+  <div class="day-section-header">
+    <h2 class="section-title" style="margin-bottom:0;">⏱️ Sessions</h2>
+    {% if not active_session %}
+    <form method="post" action="{% url 'start_session' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary btn-sm">Start Timer</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if sessions %}
+    {% for session in sessions %}
+    <div class="plan-item-card">
+      <div class="plan-item-info">
+        <div class="plan-item-name">
+          {% if session.is_active %}<span class="active-indicator"></span>{% endif %}
+          Session
+          {% if session.started_at %}· Started {{ session.started_at|date:"g:i A" }}{% endif %}
+        </div>
+        <div class="plan-item-details">
+          {{ session.duration_display }} · {{ session.sets.count }} sets · {{ session.total_volume|floatformat:0 }}kg volume
+        </div>
+      </div>
+      <a href="{% url 'session_detail' session.pk %}" class="btn btn-ghost btn-sm">View →</a>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="card card-compact">
+      <p class="text-sm text-muted text-center">No sessions recorded for this day.</p>
+    </div>
+  {% endif %}
+
+  {% if active_session %}
+  <div class="card card-accent mt-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="active-indicator"></span>
+        <span class="font-semibold">Active session in progress</span>
+      </div>
+      <a href="{% url 'session_detail' active_session.pk %}" class="btn btn-primary btn-sm">View Session</a>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Habits -->
+<section class="day-section animate-slide-up animate-slide-up-4">
+  <div class="day-section-header">
+    <h2 class="section-title" style="margin-bottom:0;">✅ Habits</h2>
+    {% if view_date == today %}
+    <a href="{% url 'habit_checkin' %}" class="btn btn-ghost btn-sm">Check-in →</a>
+    {% endif %}
+  </div>
+
+  {% if habit_data %}
+    {% for hd in habit_data %}
+    <div class="habit-card {% if hd.completed %}completed{% endif %}">
+      <div class="habit-check">
+        {% if hd.completed %}✓{% endif %}
+      </div>
+      <div class="habit-info">
+        <div class="habit-name">{{ hd.habit.name }}</div>
+        <div class="habit-meta">
+          {{ hd.count }} / {{ hd.habit.daily_goal_count }}
+          {% if hd.completed %}· Done{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="card card-compact">
+      <p class="text-sm text-muted text-center">No habits created yet.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

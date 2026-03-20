@@ -1,0 +1,58 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Edit: {{ paper.title }}{% endblock %}
+
+{% block content %}
+<div class="sv-page-header">
+    <div>
+        <h1 class="sv-page-title">Edit Paper</h1>
+        <p class="sv-page-subtitle">{{ paper.title }}</p>
+    </div>
+    <a href="{% url 'paper_detail' paper.pk %}" class="sv-btn sv-btn-ghost sv-btn-sm">← Back to Paper</a>
+</div>
+
+<div class="sv-card" style="max-width:720px;">
+    <div class="sv-card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="sv-form-group">
+                <label>Paper Title</label>
+                {{ form.title }}
+                {% if form.title.errors %}<div class="sv-form-error">{{ form.title.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="sv-form-row">
+                <div class="sv-form-group">
+                    <label>Author(s)</label>
+                    {{ form.author }}
+                </div>
+                <div class="sv-form-group">
+                    <label>Year</label>
+                    {{ form.year }}
+                </div>
+            </div>
+
+            <div class="sv-form-group">
+                <label>Category</label>
+                {{ form.category }}
+            </div>
+
+            <div class="sv-form-group">
+                <label>Tags (comma separated)</label>
+                {{ form.tags_input }}
+            </div>
+
+            <div class="sv-form-group">
+                <label>Abstract</label>
+                {{ form.abstract }}
+            </div>
+
+            <div style="display:flex;gap:var(--space-md);margin-top:var(--space-xl);">
+                <button type="submit" class="sv-btn sv-btn-accent sv-btn-lg">Save Changes</button>
+                <a href="{% url 'paper_detail' paper.pk %}" class="sv-btn sv-btn-ghost sv-btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

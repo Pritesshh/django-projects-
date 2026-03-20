@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Habits — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title animate-slide-up">✅ Habits</h1>
+      <p class="page-subtitle animate-slide-up animate-slide-up-1">
+        {{ habit_data|length }} habit{{ habit_data|length|pluralize:"s" }}
+      </p>
+    </div>
+    <div class="flex gap-3 animate-slide-up animate-slide-up-1">
+      <a href="{% url 'habit_checkin' %}" class="btn btn-primary">Daily Check-in</a>
+      <a href="{% url 'habit_create' %}" class="btn btn-secondary">+ Add Habit</a>
+    </div>
+  </div>
+</div>
+
+{% if habit_data %}
+  {% for hd in habit_data %}
+  <div class="habit-card {% if hd.completed_today %}completed{% endif %} animate-slide-up animate-slide-up-{{ forloop.counter }}">
+    <div class="habit-check">
+      {% if hd.completed_today %}✓{% endif %}
+    </div>
+    <div class="habit-info">
+      <div class="habit-name">{{ hd.habit.name }}</div>
+      <div class="habit-meta">
+        Goal: {{ hd.habit.daily_goal_count }}x daily
+        · Today: {{ hd.today_count }}/{{ hd.habit.daily_goal_count }}
+        · <span class="streak-fire">🔥</span> {{ hd.streak }} day streak
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <a href="{% url 'habit_edit' hd.habit.pk %}" class="btn btn-ghost btn-sm">Edit</a>
+      <a href="{% url 'habit_delete' hd.habit.pk %}" class="btn btn-ghost btn-sm" style="color:var(--color-error);">Delete</a>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <div class="empty-state">
+      <div class="empty-icon">✅</div>
+      <p class="empty-title">No habits yet</p>
+      <p class="empty-desc">Create habits to track daily — like hydration, stretching, or meditation.</p>
+      <a href="{% url 'habit_create' %}" class="btn btn-primary">+ Create Habit</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

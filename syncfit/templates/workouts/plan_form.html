@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Plan Workout — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <h1 class="page-title animate-slide-up">
+      ➕ Plan Workout for {{ plan_date|date:"M j, Y" }}
+    </h1>
+    <a href="{% url 'day_view' plan_date.year plan_date.month plan_date.day %}" class="btn btn-ghost animate-slide-up">← Back</a>
+  </div>
+</div>
+
+<div class="card animate-slide-up animate-slide-up-1" style="max-width:560px;">
+  {% if not exercises.exists %}
+  <div class="empty-state">
+    <div class="empty-icon">💪</div>
+    <p class="empty-title">No exercises in your library</p>
+    <p class="empty-desc">You need to add exercises before planning workouts.</p>
+    <a href="{% url 'exercise_create' %}" class="btn btn-primary">+ Add Exercise</a>
+  </div>
+  {% else %}
+
+  {% if form.errors %}
+  <div class="form-errors-list">
+    <ul>
+      {% for field in form %}
+        {% for error in field.errors %}
+          <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="id_exercise" class="form-label">Exercise</label>
+      {{ form.exercise }}
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id_target_sets" class="form-label">Sets</label>
+        {{ form.target_sets }}
+        <p class="form-help">Default for {{ profile.get_level_display }}: {{ profile.level|default:"3" }} sets</p>
+      </div>
+      <div class="form-group">
+        <label for="id_target_reps" class="form-label">Reps</label>
+        {{ form.target_reps }}
+      </div>
+      <div class="form-group">
+        <label for="id_target_weight" class="form-label">Weight (kg)</label>
+        {{ form.target_weight }}
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-6">
+      <button type="submit" class="btn btn-primary">Add to Plan</button>
+      <a href="{% url 'day_view' plan_date.year plan_date.month plan_date.day %}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

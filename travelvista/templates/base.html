@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TravelVista{% endblock %} — Premium Travel Booking</title>
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <!-- Page Loader -->
+  <div class="page-loader" id="page-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Django Messages -->
+  {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+    <div class="message {{ message.tags }}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="{% url 'transport:landing' %}" class="navbar-brand">
+        <span class="brand-icon">✈</span>
+        TravelVista
+      </a>
+
+      <ul class="navbar-links">
+        <li><a href="{% url 'transport:landing' %}">Home</a></li>
+        <li><a href="{% url 'transport:search_results' %}?type=TRAIN">Trains</a></li>
+        <li><a href="{% url 'transport:search_results' %}?type=FLIGHT">Flights</a></li>
+        <li><a href="{% url 'transport:search_results' %}?type=BUS">Buses</a></li>
+        {% if user.is_authenticated %}
+        <li><a href="{% url 'accounts:dashboard' %}">Dashboard</a></li>
+        {% endif %}
+      </ul>
+
+      <div class="navbar-auth">
+        {% if user.is_authenticated %}
+        <a href="{% url 'accounts:dashboard' %}" class="btn btn-ghost btn-sm">
+          👤 {{ user.first_name|default:user.username }}
+        </a>
+        <a href="{% url 'accounts:logout' %}" class="btn btn-secondary btn-sm">Logout</a>
+        {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-ghost btn-sm">Login</a>
+        <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-sm">Sign Up</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  {% block footer %}
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">✈ TravelVista</div>
+          <p class="footer-desc">
+            Your premium travel companion. Book trains, flights, and buses
+            with confidence. Seamless booking experience across India.
+          </p>
+        </div>
+        <div>
+          <h4>Travel</h4>
+          <ul>
+            <li><a href="{% url 'transport:search_results' %}?type=TRAIN">Trains</a></li>
+            <li><a href="{% url 'transport:search_results' %}?type=FLIGHT">Flights</a></li>
+            <li><a href="{% url 'transport:search_results' %}?type=BUS">Buses</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2024 TravelVista. All rights reserved. Made with ♥ in India.
+      </div>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const loader = document.getElementById('page-loader');
+      if (loader) {
+        setTimeout(function () {
+          loader.style.opacity = '0';
+          loader.style.visibility = 'hidden';
+          setTimeout(function () {
+            if (loader.parentNode) {
+              loader.parentNode.removeChild(loader);
+            }
+          }, 300);
+        }, 300);
+      }
+
+      const navbar = document.querySelector('.navbar');
+      if (navbar) {
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+          } else {
+            navbar.classList.remove('scrolled');
+          }
+        });
+      }
+
+      const tabs = document.querySelectorAll('.search-tab');
+      const typeInput = document.getElementById('transport-type');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.classList.remove('active');
+          });
+          tab.classList.add('active');
+          if (typeInput) {
+            typeInput.value = tab.dataset.type || 'ALL';
+          }
+        });
+      });
+
+      const messages = document.querySelectorAll('.message');
+      messages.forEach(function (msg, index) {
+        setTimeout(function () {
+          msg.style.opacity = '0';
+          msg.style.transform = 'translateX(20px)';
+          setTimeout(function () {
+            if (msg.parentNode) {
+              msg.parentNode.removeChild(msg);
+            }
+          }, 300);
+        }, 4000 + index * 500);
+      });
+    });
+  </script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

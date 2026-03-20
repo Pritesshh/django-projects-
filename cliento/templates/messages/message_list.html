@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Messages{% endblock %}
+{% block body %}
+<div class="app-layout">
+    {% include 'partials/sidebar.html' with active='messages' %}
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-title">Messages</div>
+            <div class="page-subtitle">Communicate with your clients</div>
+        </div>
+
+        <div class="page-content">
+
+            <div class="chat-layout">
+                <!-- Chat Sidebar -->
+                <div class="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <h3>Conversations</h3>
+                    </div>
+                    {% for client in clients %}
+                    <a href="?client={{ client.pk }}" class="chat-contact {% if selected_client_id == client.pk|stringformat:'d' %}active{% endif %}">
+                        <div class="chat-contact-avatar">{{ client.company_name|first|upper }}</div>
+                        <div>
+                            <div class="chat-contact-name">{{ client.company_name }}</div>
+                            <div class="chat-contact-preview">{{ client.contact_person|default:"Click to chat" }}</div>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <div class="text-center text-muted" style="padding: 40px; font-size: 0.9rem;">
+                        <p>No clients yet.</p>
+                        <a href="{% url 'client_create' %}" class="btn btn-sm btn-primary mt-16">Add Client</a>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Chat Main -->
+                <div class="chat-main">
+                    {% if selected_client %}
+                    <div class="chat-header">
+                        <div class="chat-contact-avatar">{{ selected_client.company_name|first|upper }}</div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--text-primary);">{{ selected_client.company_name }}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">{{ selected_client.contact_person|default:"Client" }}</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages">
+                        {% for msg in chat_messages %}
+                        <div class="chat-bubble {% if msg.is_from_client %}received{% else %}sent{% endif %}">
+                            {{ msg.content }}
+                            <div class="chat-time">{{ msg.created_at|date:"M d, H:i" }}</div>
+                        </div>
+                        {% empty %}
+                        <div class="chat-empty">
+                            <div class="chat-empty-icon">💬</div>
+                            <h3>Start a conversation</h3>
+                            <p class="text-muted">Send a message to {{ selected_client.company_name }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="chat-input-area">
+                        <form method="post" action="?client={{ selected_client.pk }}">
+                            {% csrf_token %}
+                            {{ form.content }}
+                            <button type="submit" class="btn btn-primary">Send</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="chat-empty">
+                        <div class="chat-empty-icon">💬</div>
+                        <h3>Select a conversation</h3>
+                        <p class="text-muted">Choose a client from the sidebar to start chatting</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,324 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="container hero-content">
+        <span class="badge reveal delay-1">✦ Trusted by 50,000+ users</span>
+        <h1 class="reveal delay-2">Track every penny <br> effortlessly.</h1>
+        <p class="subtitle reveal delay-3">
+            Smart categorization gives you crystal-clear insight into your spending.
+            No spreadsheets, no stress — just clarity.
+        </p>
+
+        <div class="hero-btns reveal delay-4">
+            <a href="{% url 'signup' %}" class="btn btn-lg">Start Tracking — Free</a>
+            <a href="#features" class="btn btn-outline">Learn More</a>
+        </div>
+
+        <div class="stats-row reveal delay-5">
+            <div class="stat">
+                <strong>50K+</strong>
+                <span>Active Users</span>
+            </div>
+            <div class="stat-line"></div>
+            <div class="stat">
+                <strong>2M+</strong>
+                <span>Expenses Tracked</span>
+            </div>
+            <div class="stat-line"></div>
+            <div class="stat">
+                <strong>₹340</strong>
+                <span>Avg. Monthly Savings</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-card reveal">
+            <div class="dashboard-topbar">
+                <div class="dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <p>Spendly Dashboard</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <aside class="sidebar">
+                    <div class="profile-box">
+                        <div class="profile-avatar">JD</div>
+                        <div>
+                            <h4>Jane Doe</h4>
+                            <small>Pro Plan</small>
+                        </div>
+                    </div>
+
+                    <ul class="side-menu">
+                        <li class="active">Dashboard</li>
+                        <li>Analytics</li>
+                        <li>Transactions</li>
+                        <li>Budgets</li>
+                    </ul>
+                </aside>
+
+                <main class="main-area">
+                    <div class="summary-grid">
+                        <div class="summary-card wide">
+                            <small>Total Balance</small>
+                            <h3>₹24,563.80</h3>
+                            <span class="green-text">+12.5%</span>
+                        </div>
+                        <div class="summary-card">
+                            <small>Income</small>
+                            <h4>₹8,420</h4>
+                        </div>
+                        <div class="summary-card">
+                            <small>Expenses</small>
+                            <h4>₹3,842</h4>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-head">
+                            <h4>Spending Overview</h4>
+                            <div class="mini-tabs">
+                                <span>Week</span>
+                                <span class="active">Month</span>
+                                <span>Year</span>
+                            </div>
+                        </div>
+
+                        <div class="bars">
+                            <div class="bar-col"><div class="bar" style="height: 45%"></div><small>Jan</small></div>
+                            <div class="bar-col"><div class="bar" style="height: 65%"></div><small>Feb</small></div>
+                            <div class="bar-col"><div class="bar" style="height: 35%"></div><small>Mar</small></div>
+                            <div class="bar-col"><div class="bar" style="height: 80%"></div><small>Apr</small></div>
+                            <div class="bar-col"><div class="bar" style="height: 55%"></div><small>May</small></div>
+                            <div class="bar-col"><div class="bar active" style="height: 70%"></div><small>Jun</small></div>
+                            <div class="bar-col"><div class="bar" style="height: 40%"></div><small>Jul</small></div>
+                        </div>
+                    </div>
+                </main>
+
+                <aside class="right-panel">
+                    <h4>Recent</h4>
+                    <div class="tx-item"><span>🍕 Uber Eats</span><b class="neg">-₹24.50</b></div>
+                    <div class="tx-item"><span>💰 Salary</span><b class="pos">+₹4,200</b></div>
+                    <div class="tx-item"><span>🛍️ Amazon</span><b class="neg">-₹89.99</b></div>
+                    <div class="tx-item"><span>🚗 Gas</span><b class="neg">-₹45.00</b></div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="badge">FEATURES</span>
+            <h2>Everything you need to <span class="accent">master your money</span></h2>
+            <p>Powerful tools wrapped in a beautifully simple interface.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card reveal delay-1">
+                <div class="feature-icon">📊</div>
+                <h3>Visual Analytics</h3>
+                <p>See where your money goes with clean charts and instant summaries.</p>
+            </div>
+
+            <div class="feature-card reveal delay-2">
+                <div class="feature-icon">🏦</div>
+                <h3>Bank Sync</h3>
+                <p>Connect multiple accounts and keep your records updated automatically.</p>
+            </div>
+
+            <div class="feature-card reveal delay-3">
+                <div class="feature-icon">⏰</div>
+                <h3>Smart Alerts</h3>
+                <p>Get notified before you overspend and stay inside budget every month.</p>
+            </div>
+
+            <div class="feature-card reveal delay-1">
+                <div class="feature-icon">📸</div>
+                <h3>Receipt Scan</h3>
+                <p>Capture receipts in seconds and keep all your purchases organized.</p>
+            </div>
+
+            <div class="feature-card reveal delay-2">
+                <div class="feature-icon">💡</div>
+                <h3>Actionable Insights</h3>
+                <p>Discover trends, reduce waste, and build smarter financial habits.</p>
+            </div>
+
+            <div class="feature-card reveal delay-3">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure by Default</h3>
+                <p>Your expense data stays protected with strong privacy-first design.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how" id="how">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="badge">HOW IT WORKS</span>
+            <h2>Three simple steps to <span class="accent">financial clarity</span></h2>
+        </div>
+
+        <div class="steps">
+            <div class="step reveal delay-1">
+                <div class="step-num">01</div>
+                <h3>Connect Accounts</h3>
+                <p>Link your accounts securely in under a minute.</p>
+            </div>
+
+            <div class="step reveal delay-2">
+                <div class="step-num">02</div>
+                <h3>Track Automatically</h3>
+                <p>Transactions are categorized and organized without manual effort.</p>
+            </div>
+
+            <div class="step reveal delay-3">
+                <div class="step-num">03</div>
+                <h3>Grow Smarter</h3>
+                <p>Use insights and reports to improve your spending habits.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="reviews">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="badge">REVIEWS</span>
+            <h2>Loved by people who <span class="accent">love clarity</span></h2>
+            <p>Real feedback from people using Spendly every day.</p>
+        </div>
+
+        <div class="review-grid">
+            <div class="review-card reveal delay-1">
+                <div class="stars">★★★★★</div>
+                <p>“Finally an expense tracker that feels modern and actually helps me save.”</p>
+                <div class="reviewer">
+                    <strong>Riya Sharma</strong>
+                    <span>Freelancer</span>
+                </div>
+            </div>
+
+            <div class="review-card reveal delay-2">
+                <div class="stars">★★★★★</div>
+                <p>“The dashboard is simple, fast, and gives me exactly the insights I need.”</p>
+                <div class="reviewer">
+                    <strong>Arjun Mehta</strong>
+                    <span>Developer</span>
+                </div>
+            </div>
+
+            <div class="review-card reveal delay-3">
+                <div class="stars">★★★★★</div>
+                <p>“I used to track everything in notes. Spendly made the process effortless.”</p>
+                <div class="reviewer">
+                    <strong>Neha Verma</strong>
+                    <span>Student</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" id="pricing">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="badge">PRICING</span>
+            <h2>Simple pricing for every <span class="accent">budget</span></h2>
+            <p>Start free today and upgrade when you need more power.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card reveal delay-1">
+                <h3>Free</h3>
+                <h2>₹0</h2>
+                <p>Perfect for getting started.</p>
+                <ul>
+                    <li>2 bank accounts</li>
+                    <li>Basic reports</li>
+                    <li>Monthly insights</li>
+                </ul>
+                <a href="{% url 'signup' %}" class="btn btn-outline btn-full">Get Started</a>
+            </div>
+
+            <div class="price-card featured reveal delay-2">
+                <span class="popular">Most Popular</span>
+                <h3>Pro</h3>
+                <h2>₹299<span>/month</span></h2>
+                <p>For people serious about budgeting and growth.</p>
+                <ul>
+                    <li>Unlimited accounts</li>
+                    <li>Advanced insights</li>
+                    <li>Receipt scanning</li>
+                    <li>Custom budgets</li>
+                </ul>
+                <a href="{% url 'signup' %}" class="btn btn-lg btn-full">Start Free Trial</a>
+            </div>
+
+            <div class="price-card reveal delay-3">
+                <h3>Family</h3>
+                <h2>₹699<span>/month</span></h2>
+                <p>Shared finances made simple for the whole family.</p>
+                <ul>
+                    <li>Up to 5 members</li>
+                    <li>Shared budgets</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="{% url 'signup' %}" class="btn btn-outline btn-full">Get Started</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <div class="cta-box reveal">
+            <h2>Ready to take control of your money?</h2>
+            <p>Join thousands of people building better financial habits with Spendly.</p>
+            <a href="{% url 'signup' %}" class="btn btn-lg">Create Free Account</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-wrap">
+        <div>
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-box">S</span> Spendly
+            </a>
+            <p class="footer-text">Smart expense tracking for modern life.</p>
+        </div>
+
+        <div class="footer-links">
+            <div>
+                <h4>Product</h4>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Blog</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}

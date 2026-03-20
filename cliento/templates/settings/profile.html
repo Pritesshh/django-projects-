@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Settings{% endblock %}
+{% block body %}
+<div class="app-layout">
+    {% include 'partials/sidebar.html' with active='settings' %}
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-title">Settings</div>
+            <div class="page-subtitle">Manage your profile and preferences</div>
+        </div>
+
+        <div class="page-content">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{% if 'error' in message.tags %}error{% else %}success{% endif %}">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Hero Image -->
+            <div class="hero-image-card mb-32" style="background-image: url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1200');">
+                <div class="hero-image-content">
+                    <h3>Your Profile</h3>
+                    <p>Customize your experience</p>
+                </div>
+            </div>
+
+            <div class="settings-grid">
+                <!-- Profile Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="card">
+                        <div class="card-body" style="text-align: center;">
+                            <div class="profile-avatar-large">
+                                {{ request.user.first_name|first|default:request.user.username|first|upper }}
+                            </div>
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 4px;">{{ request.user.get_full_name|default:request.user.username }}</h3>
+                            <p class="text-muted">{{ request.user.email }}</p>
+                            <div class="deco-line" style="margin: 20px auto;"></div>
+                            <div style="text-align: left;">
+                                {% if profile.company %}
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px;">🏢 {{ profile.company }}</p>
+                                {% endif %}
+                                {% if profile.phone %}
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px;">📱 {{ profile.phone }}</p>
+                                {% endif %}
+                                {% if profile.bio %}
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 16px;">{{ profile.bio }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Settings -->
+                <div>
+                    <!-- Profile Update -->
+                    <div class="card mb-24">
+                        <div class="card-header">
+                            <h3 class="card-title">Profile Information</h3>
+                        </div>
+                        <div class="card-body">
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        {{ profile_form.first_name }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        {{ profile_form.last_name }}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    {{ profile_form.email }}
+                                </div>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        {{ profile_form.phone }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company</label>
+                                        {{ profile_form.company }}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Bio</label>
+                                    {{ profile_form.bio }}
+                                </div>
+                                <div class="form-group">
+                                    <label>Avatar</label>
+                                    {{ profile_form.avatar }}
+                                </div>
+                                <button type="submit" name="update_profile" class="btn btn-primary">Save Profile</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Change Password -->
+                    <div class="card mb-24">
+                        <div class="card-header">
+                            <h3 class="card-title">Change Password</h3>
+                        </div>
+                        <div class="card-body">
+                            <form method="post">
+                                {% csrf_token %}
+                                <div class="form-group">
+                                    <label>Current Password</label>
+                                    {{ password_form.current_password }}
+                                </div>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label>New Password</label>
+                                        {{ password_form.new_password }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Confirm Password</label>
+                                        {{ password_form.confirm_password }}
+                                    </div>
+                                </div>
+                                {% if password_form.errors %}
+                                {% for field, errors in password_form.errors.items %}
+                                <ul class="errorlist">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                                {% endfor %}
+                                {% endif %}
+                                <button type="submit" name="change_password" class="btn btn-secondary">Update Password</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Notification Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="notification-group">
+                                <div class="notification-item">
+                                    <div class="notification-info">
+                                        <h4>Email Notifications</h4>
+                                        <p>Receive updates via email</p>
+                                    </div>
+                                    <div class="toggle {% if profile.email_notifications %}active{% endif %}"></div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-info">
+                                        <h4>SMS Notifications</h4>
+                                        <p>Receive text message alerts</p>
+                                    </div>
+                                    <div class="toggle {% if profile.sms_notifications %}active{% endif %}"></div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-info">
+                                        <h4>Project Updates</h4>
+                                        <p>Get notified about project changes</p>
+                                    </div>
+                                    <div class="toggle {% if profile.project_updates %}active{% endif %}"></div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-info">
+                                        <h4>Payment Alerts</h4>
+                                        <p>Receive alerts for payment activity</p>
+                                    </div>
+                                    <div class="toggle {% if profile.payment_alerts %}active{% endif %}"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

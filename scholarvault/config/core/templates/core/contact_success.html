@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Message Sent{% endblock %}
+
+{% block content %}
+<section class="sv-section" style="padding-top:calc(80px + var(--space-4xl));">
+    <div class="sv-container">
+        <div class="sv-success-page">
+            <div class="sv-success-icon">✅</div>
+            <h1 class="sv-heading-lg" style="margin-bottom:var(--space-md);">Message sent!</h1>
+            <p class="sv-body" style="margin-bottom:var(--space-xl);">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+            <a href="{% url 'landing' %}" class="sv-btn sv-btn-accent">← Back to Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>Cli<span>ento</span></h1>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="{% url 'dashboard' %}" class="nav-link active">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="{% url 'client_list' %}" class="nav-link">
+                    <span class="nav-icon">🏢</span> Clients
+                    <span class="nav-badge">{{ total_clients }}</span>
+                </a>
+                <a href="{% url 'project_list' %}" class="nav-link">
+                    <span class="nav-icon">📁</span> Projects
+                    <span class="nav-badge">{{ active_projects }}</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Finance</div>
+                <a href="{% url 'payment_list' %}" class="nav-link">
+                    <span class="nav-icon">💳</span> Payments
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Communication</div>
+                <a href="{% url 'message_list' %}" class="nav-link">
+                    <span class="nav-icon">💬</span> Messages
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <a href="{% url 'profile' %}" class="nav-link">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a>
+                <a href="{% url 'logout' %}" class="nav-link">
+                    <span class="nav-icon">🚪</span> Logout
+                </a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="{% url 'profile' %}" class="user-card">
+                <div class="user-avatar">{{ request.user.first_name|first|default:request.user.username|first|upper }}</div>
+                <div class="user-info">
+                    <div class="user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-header-row">
+                <div>
+                    <div class="page-title">Dashboard</div>
+                    <div class="page-subtitle">Welcome back, {{ request.user.first_name|default:request.user.username }}!</div>
+                </div>
+                <a href="{% url 'project_create' %}" class="btn btn-primary">✦ New Project</a>
+            </div>
+        </div>
+
+        <div class="page-content">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Welcome Banner -->
+            <div class="dashboard-welcome">
+                <div class="deco-line"></div>
+                <h2>Your command center</h2>
+                <p>Track projects, manage clients, and stay on top of your freelance business — all in one place.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card amber">
+                    <div class="stat-icon amber">💰</div>
+                    <div class="stat-label">Total Earnings</div>
+                    <div class="stat-value">₹{{ total_earnings|floatformat:0 }}</div>
+                    <div class="stat-change up">↑ Lifetime</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-icon red">⏳</div>
+                    <div class="stat-label">Pending Payments</div>
+                    <div class="stat-value">₹{{ pending_payments|floatformat:0 }}</div>
+                    <div class="stat-change down">Awaiting</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon blue">📁</div>
+                    <div class="stat-label">Active Projects</div>
+                    <div class="stat-value">{{ active_projects }}</div>
+                    <div class="stat-change up">{{ completed_projects }} completed</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-label">Tasks</div>
+                    <div class="stat-value">{{ completed_tasks }}/{{ total_tasks }}</div>
+                    <div class="stat-change up">Completed</div>
+                </div>
+            </div>
+
+            <!-- Feature Images -->
+            <div class="feature-image-grid mb-32">
+                <div class="feature-image delay-1">
+                    <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Team collaboration">
+                </div>
+                <div class="feature-image delay-2">
+                    <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Project planning">
+                </div>
+                <div class="feature-image delay-3">
+                    <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Business meeting">
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Recent Projects -->
+                <div class="card delay-3">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Projects</h3>
+                        <a href="{% url 'project_list' %}" class="btn btn-sm btn-secondary">View All →</a>
+                    </div>
+                    <div class="card-body card-body-flush">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Project</th>
+                                        <th>Client</th>
+                                        <th>Status</th>
+                                        <th>Progress</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for project in recent_projects %}
+                                    <tr>
+                                        <td><a href="{% url 'project_detail' project.pk %}" class="table-link">{{ project.name }}</a></td>
+                                        <td>{{ project.client.company_name }}</td>
+                                        <td><span class="badge badge-{{ project.status }}">{{ project.get_status_display }}</span></td>
+                                        <td>
+                                            <div class="progress-bar progress-bar-sm">
+                                                <div class="progress-fill" style="width: {{ project.progress }}%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4" class="empty-cell">No projects yet</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Content -->
+                <div>
+                    <!-- Upcoming Deadlines -->
+                    <div class="card delay-4 mb-24">
+                        <div class="card-header">
+                            <h3 class="card-title">Upcoming Deadlines</h3>
+                        </div>
+                        <div class="card-body">
+                            {% for project in upcoming_deadlines %}
+                            <div class="deadline-item">
+                                <div class="deadline-date">
+                                    <div class="deadline-day">{{ project.deadline|date:"d" }}</div>
+                                    <div class="deadline-month">{{ project.deadline|date:"M" }}</div>
+                                </div>
+                                <div class="deadline-info">
+                                    <h4><a href="{% url 'project_detail' project.pk %}">{{ project.name }}</a></h4>
+                                    <p>{{ project.client.company_name }}</p>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p class="empty-cell">No upcoming deadlines</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Recent Payments -->
+                    <div class="card delay-5">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Payments</h3>
+                            <a href="{% url 'payment_list' %}" class="btn btn-sm btn-secondary">All →</a>
+                        </div>
+                        <div class="card-body stagger-children">
+                            {% for payment in recent_payments %}
+                            <div class="activity-item">
+                                {% if payment.status == 'paid' %}
+                                <div class="activity-dot activity-dot-success"></div>
+                                {% else %}
+                                <div class="activity-dot activity-dot-warning"></div>
+                                {% endif %}
+                                <div>
+                                    <div class="activity-text">
+                                        <strong>₹{{ payment.amount|floatformat:2 }}</strong> — {{ payment.client.company_name }}
+                                    </div>
+                                    <div class="activity-time">
+                                        <span class="badge badge-{{ payment.status }}">{{ payment.get_status_display }}</span>
+                                        · {{ payment.date|date:"M d, Y" }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <p class="empty-cell">No payments recorded</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+{% endblock %}

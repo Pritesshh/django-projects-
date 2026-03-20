@@ -1,0 +1,117 @@
+\{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard — Spendly{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dash-page">
+  <div class="container">
+    <div class="dash-header">
+      <div>
+        <h1>Hey, {{ user.username }} 👋</h1>
+        <p>Here's your spending overview</p>
+      </div>
+      <a href="{% url 'expense_add' %}" class="btn">+ Add Expense</a>
+    </div>
+
+    <div class="summary-cards">
+      <div class="s-card">
+        <small>This Month</small>
+        <h2>₹{{ month_total|floatformat:2 }}</h2>
+        <span class="s-tag">📅 Monthly spending</span>
+      </div>
+
+      <div class="s-card">
+        <small>This Week</small>
+        <h2>₹{{ week_total|floatformat:2 }}</h2>
+        <span class="s-tag">📊 Weekly spending</span>
+      </div>
+
+      <div class="s-card">
+        <small>All Time</small>
+        <h2>₹{{ all_total|floatformat:2 }}</h2>
+        <span class="s-tag">{{ expense_count }} expenses</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-box">
+        <h3>Monthly Spending</h3>
+        <div class="chart-bars">
+          {% for m in monthly_data %}
+          <div class="cb-col">
+            <div class="cb-bar h{{ m.bucket }}">
+              <span class="cb-tip">₹{{ m.total|floatformat:0 }}</span>
+            </div>
+            <small>{{ m.month }}</small>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="dash-box">
+        <h3>Top Categories</h3>
+        {% if categories %}
+          {% for cat in categories %}
+          <div class="cat-row">
+            <span class="cat-icon">{{ cat.category__icon|default:"📁" }}</span>
+            <span class="cat-name">{{ cat.category__name|default:"Uncategorized" }}</span>
+            <span class="cat-total">₹{{ cat.total|floatformat:2 }}</span>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="empty-msg">No expenses yet this month.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dash-box full">
+      <div class="box-header">
+        <h3>Recent Expenses</h3>
+      </div>
+
+      {% if recent %}
+      <table class="tx-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exp in recent %}
+          <tr>
+            <td><strong>{{ exp.title }}</strong></td>
+            <td>
+              {% if exp.category %}
+                {{ exp.category.icon }} {{ exp.category.name }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td>{{ exp.date|date:"M d, Y" }}</td>
+            <td class="neg">₹{{ exp.amount|floatformat:2 }}</td>
+            <td class="actions">
+              <a href="{% url 'expense_edit' exp.pk %}" class="act-btn">✏️</a>
+              <a href="{% url 'expense_delete' exp.pk %}" class="act-btn del">🗑️</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="empty-msg">
+        No expenses yet. <a href="{% url 'expense_add' %}">Add your first one!</a>
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

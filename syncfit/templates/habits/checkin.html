@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Daily Check-in — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title animate-slide-up">✅ Daily Check-in</h1>
+      <p class="page-subtitle animate-slide-up animate-slide-up-1">{{ today|date:"l, F j, Y" }}</p>
+    </div>
+    <a href="{% url 'habit_list' %}" class="btn btn-ghost animate-slide-up">← Habits</a>
+  </div>
+</div>
+
+{% if habit_data %}
+<form method="post" action="{% url 'habit_checkin' %}">
+  {% csrf_token %}
+
+  {% for hd in habit_data %}
+  <div class="habit-card {% if hd.completed %}completed{% endif %} animate-slide-up animate-slide-up-{{ forloop.counter }}">
+    <div class="habit-check">
+      {% if hd.completed %}✓{% endif %}
+    </div>
+    <div class="habit-info">
+      <div class="habit-name">{{ hd.habit.name }}</div>
+      <div class="habit-meta">
+        Goal: {{ hd.habit.daily_goal_count }}x
+        · <span class="streak-fire">🔥</span> {{ hd.streak }} day streak
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <label for="habit_{{ hd.habit.pk }}" class="form-label" style="margin-bottom:0;">Count:</label>
+      <input
+        type="number"
+        name="habit_{{ hd.habit.pk }}"
+        id="habit_{{ hd.habit.pk }}"
+        value="{{ hd.current_count }}"
+        min="0"
+        max="999"
+        class="form-input checkin-input"
+      >
+      <span class="text-sm text-muted">/ {{ hd.habit.daily_goal_count }}</span>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="mt-6 animate-slide-up animate-slide-up-5">
+    <button type="submit" class="btn btn-primary btn-lg">
+      Save Check-in
+    </button>
+  </div>
+</form>
+{% else %}
+  <div class="card">
+    <div class="empty-state">
+      <div class="empty-icon">✅</div>
+      <p class="empty-title">No habits to check in</p>
+      <p class="empty-desc">Create some habits first to start your daily check-in.</p>
+      <a href="{% url 'habit_create' %}" class="btn btn-primary">+ Create Habit</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

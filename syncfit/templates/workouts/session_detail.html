@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load syncfit_tags %}
+
+{% block title %}Session — SyncFit{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-row">
+    <h1 class="page-title animate-slide-up">
+      ⏱️ Workout Session
+    </h1>
+    <a href="{% url 'day_view' session.date.year session.date.month session.date.day %}" class="btn btn-ghost animate-slide-up">
+      ← Back to Day
+    </a>
+  </div>
+</div>
+
+<!-- Timer Card -->
+<div class="card card-accent animate-slide-up animate-slide-up-1" style="max-width:560px;">
+  <div class="session-timer">
+    {% if session.is_active %}
+      <div class="timer-display timer-active">
+        ⏱️ RUNNING
+      </div>
+      <p class="timer-status">
+        Started at {{ session.started_at|date:"g:i:s A" }}
+      </p>
+      <form method="post" action="{% url 'stop_session' session.pk %}" class="mt-6">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-lg">
+          ⏹️ Stop Timer
+        </button>
+      </form>
+    {% else %}
+      <div class="timer-display">
+        {{ session.duration_display }}
+      </div>
+      <p class="timer-status">
+        {{ session.date|date:"M j, Y" }}
+        {% if session.started_at %} · {{ session.started_at|date:"g:i A" }} – {{ session.ended_at|date:"g:i A" }}{% endif %}
+      </p>
+    {% endif %}
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="flex justify-between">
+    <div>
+      <div class="card-label">Total Volume</div>
+      <div class="stat-value accent" style="font-size:var(--text-xl);">{{ total_volume|floatformat:0 }}<span class="stat-unit">kg</span></div>
+    </div>
+    <div>
+      <div class="card-label">Sets Logged</div>
+      <div class="stat-value cyan" style="font-size:var(--text-xl);">{{ sets.count }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Logged Sets -->
+<section class="section mt-8">
+  <h2 class="section-title animate-slide-up animate-slide-up-2">📝 Logged Sets</h2>
+
+  {% if sets %}
+  <div class="card animate-slide-up animate-slide-up-3">
+    <div class="set-row" style="font-weight:var(--weight-semibold);color:var(--color-text-tertiary);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:var(--tracking-widest);">
+      <div>#</div>
+      <div>Exercise</div>
+      <div>Reps</div>
+      <div>Weight</div>
+    </div>
+    {% for s in sets %}
+    <div class="set-row">
+      <div class="set-number">{{ s.set_no }}</div>
+      <div>{{ s.exercise.name }}</div>
+      <div>{{ s.reps }}</div>
+      <div>{{ s.weight|floatformat:1 }}kg</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card card-compact animate-slide-up animate-slide-up-3">
+    <p class="text-sm text-muted text-center">No sets logged yet. Add your first set below.</p>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Add Set Form -->
+<section class="section mt-8">
+  <h2 class="section-title animate-slide-up animate-slide-up-3">➕ Log a Set</h2>
+  <div class="card animate-slide-up animate-slide-up-4" style="max-width:560px;">
+    {% if form.errors %}
+    <div class="form-errors-list">
+      <ul>
+        {% for field in form %}
+          {% for error in field.errors %}
+            <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="add_set" value="1">
+
+      <div class="form-group">
+        <label for="id_exercise" class="form-label">Exercise</label>
+        {{ form.exercise }}
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="id_set_no" class="form-label">Set #</label>
+          {{ form.set_no }}
+        </div>
+        <div class="form-group">
+          <label for="id_reps" class="form-label">Reps</label>
+          {{ form.reps }}
+        </div>
+        <div class="form-group">
+          <label for="id_weight" class="form-label">Weight (kg)</label>
+          {{ form.weight }}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary mt-4">Log Set</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

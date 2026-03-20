@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ScholarVault{% endblock %} — Research Paper Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="sv-navbar">
+        <div class="sv-navbar-inner">
+            <a href="{% url 'landing' %}" class="sv-logo">
+                <div class="sv-logo-icon">📚</div>
+                ScholarVault
+            </a>
+
+            <ul class="sv-nav-links">
+                <li><a href="{% url 'features' %}">Features</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+
+            <div class="sv-nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="sv-btn sv-btn-primary sv-btn-sm">Dashboard</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="sv-btn sv-btn-ghost sv-btn-sm">Log in</a>
+                    <a href="{% url 'signup' %}" class="sv-btn sv-btn-primary sv-btn-sm">Get Started</a>
+                {% endif %}
+            </div>
+
+            <button class="sv-mobile-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="sv-mobile-menu">
+        <a href="{% url 'features' %}">Features</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% else %}
+            <a href="{% url 'login' %}">Log in</a>
+            <a href="{% url 'signup' %}">Sign up</a>
+        {% endif %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="sv-footer">
+        <div class="sv-container">
+            <div class="sv-footer-grid">
+                <div class="sv-footer-brand">
+                    <div class="sv-footer-logo">
+                        <div class="sv-logo-icon" style="width:28px;height:28px;font-size:0.8rem;">📚</div>
+                        ScholarVault
+                    </div>
+                    <p class="sv-footer-desc">The modern platform for researchers to upload, organize, and annotate their research papers. Built for scholars who value clarity.</p>
+                </div>
+                <div class="sv-footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="{% url 'features' %}">Features</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="sv-footer-col">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="{% url 'login' %}">Log in</a></li>
+                        <li><a href="{% url 'signup' %}">Sign up</a></li>
+                    </ul>
+                </div>
+                <div class="sv-footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sv-footer-bottom">
+                <span>&copy; 2025 ScholarVault. All rights reserved.</span>
+                <span>Crafted for researchers worldwide ✦</span>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

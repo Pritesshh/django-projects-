@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Projects{% endblock %}
+{% block body %}
+<div class="app-layout">
+    {% include 'partials/sidebar.html' with active='projects' %}
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-header-row">
+                <div>
+                    <div class="page-title">Projects</div>
+                    <div class="page-subtitle">Track and manage all your projects</div>
+                </div>
+                <a href="{% url 'project_create' %}" class="btn btn-primary">✦ New Project</a>
+            </div>
+        </div>
+
+        <div class="page-content">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Hero Image -->
+            <div class="hero-image-card hero-image-projects">
+                <div class="hero-image-content">
+                    <h3>Project Portfolio</h3>
+                    <p>{{ projects.count }} total projects</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <form class="filter-bar" method="get">
+                <div class="search-input">
+                    <input type="text" name="search" value="{{ search }}" placeholder="Search projects...">
+                </div>
+                <select name="status" class="filter-select" onchange="this.form.submit()">
+                    <option value="">All Status</option>
+                    <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="in_progress" {% if status_filter == 'in_progress' %}selected{% endif %}>In Progress</option>
+                    <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+                </select>
+                <button type="submit" class="btn btn-secondary">Filter</button>
+                {% if search or status_filter %}
+                <a href="{% url 'project_list' %}" class="btn btn-secondary">Clear</a>
+                {% endif %}
+            </form>
+
+            <!-- Project Grid -->
+            <div class="grid-auto stagger-children">
+                {% for project in projects %}
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div>
+                            <a href="{% url 'project_detail' project.pk %}" class="project-card-name">{{ project.name }}</a>
+                            <div class="project-card-company">{{ project.client.company_name }}</div>
+                        </div>
+                        <span class="badge badge-{{ project.status }}">{{ project.get_status_display }}</span>
+                    </div>
+
+                    {% if project.description %}
+                    <p class="project-card-desc">{{ project.description|truncatewords:20 }}</p>
+                    {% endif %}
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ project.progress }}%"></div>
+                    </div>
+                    <div class="progress-text">{{ project.progress }}% complete</div>
+
+                    <div class="project-card-meta">
+                        {% if project.deadline %}
+                        <span>📅 {{ project.deadline|date:"M d, Y" }}</span>
+                        {% endif %}
+                        <span>📋 {{ project.tasks.count }} tasks</span>
+                    </div>
+
+                    <div class="project-card-footer">
+                        <a href="{% url 'project_detail' project.pk %}" class="btn btn-sm btn-secondary">Open</a>
+                        <div class="flex gap-8">
+                            <a href="{% url 'project_edit' project.pk %}" class="btn btn-sm btn-secondary btn-icon" data-tooltip="Edit">✏️</a>
+                            <form method="post" action="{% url 'project_delete' project.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger btn-icon" data-tooltip="Delete" onclick="return confirm('Delete this project?')">✕</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state empty-state-full">
+                    <div class="empty-state-icon">📁</div>
+                    <h3>No projects found</h3>
+                    <p>Create your first project to start tracking your work.</p>
+                    <a href="{% url 'project_create' %}" class="btn btn-primary">✦ Create Project</a>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </main>
+</div>
+{% endblock %}

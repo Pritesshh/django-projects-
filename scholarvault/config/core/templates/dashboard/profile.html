@@ -1,0 +1,87 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="sv-page-header">
+    <div>
+        <h1 class="sv-page-title">Your Profile</h1>
+        <p class="sv-page-subtitle">Manage your account settings</p>
+    </div>
+</div>
+
+<!-- Profile Header -->
+<div class="sv-profile-header">
+    <div class="sv-profile-avatar-lg">
+        {{ user.username.0|upper }}
+    </div>
+    <div class="sv-profile-info">
+        <h2>{{ user.get_full_name|default:user.username }}</h2>
+        <p>{{ user.email }}</p>
+        {% if profile.institution %}
+            <p style="margin-top:var(--space-xs);">🏛️ {{ profile.institution }}</p>
+        {% endif %}
+    </div>
+    <div class="sv-profile-stats">
+        <div class="sv-profile-stat">
+            <div class="sv-profile-stat-value">{{ total_papers }}</div>
+            <div class="sv-profile-stat-label">Papers</div>
+        </div>
+        <div class="sv-profile-stat">
+            <div class="sv-profile-stat-value">{{ total_notes }}</div>
+            <div class="sv-profile-stat-label">Notes</div>
+        </div>
+        <div class="sv-profile-stat">
+            <div class="sv-profile-stat-value">{{ total_tags }}</div>
+            <div class="sv-profile-stat-label">Tags</div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile -->
+<div class="sv-card" style="max-width:720px;">
+    <div class="sv-card-header">
+        <h3 class="sv-card-title">Edit Profile</h3>
+    </div>
+    <div class="sv-card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="sv-form-row">
+                <div class="sv-form-group">
+                    <label>First Name</label>
+                    {{ form.first_name }}
+                </div>
+                <div class="sv-form-group">
+                    <label>Last Name</label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+
+            <div class="sv-form-group">
+                <label>Email</label>
+                {{ form.email }}
+            </div>
+
+            <div class="sv-form-group">
+                <label>Institution</label>
+                {{ form.institution }}
+            </div>
+
+            <div class="sv-form-group">
+                <label>Bio</label>
+                {{ form.bio }}
+            </div>
+
+            <div class="sv-form-group">
+                <label>Profile Photo</label>
+                {{ form.avatar }}
+            </div>
+
+            <button type="submit" class="sv-btn sv-btn-accent sv-btn-lg">
+                Save Changes
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

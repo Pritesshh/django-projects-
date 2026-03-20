@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}All Applications - CareerTrack{% endblock %}
+
+{% block content %}
+<div class="applications-page">
+    <div class="page-header">
+        <div>
+            <h1>Your Applications</h1>
+            <p class="dashboard-subtitle">Manage, filter and track all your job applications in one place.</p>
+        </div>
+        <a href="{% url 'add_application' %}" class="btn btn-primary">+ Add New Job</a>
+    </div>
+
+    <div class="filters-section">
+        <form method="GET" class="filters-form applications-filters-form">
+            <div class="filter-group">
+                <label for="company">Company</label>
+                <select id="company" name="company" class="form-control">
+                    <option value="">All Companies</option>
+                    {% for value, label in companies %}
+                        <option value="{{ value }}" {% if request.GET.company == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" class="form-control">
+                    <option value="">All Categories</option>
+                    {% for value, label in categories %}
+                        <option value="{{ value }}" {% if request.GET.category == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="status">Status</label>
+                <select id="status" name="status" class="form-control">
+                    <option value="">All Status</option>
+                    {% for value, label in statuses %}
+                        <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="date_from">From Date</label>
+                <input id="date_from" type="date" name="date_from" class="form-control" value="{{ request.GET.date_from }}">
+            </div>
+
+            <div class="filter-group">
+                <label for="date_to">To Date</label>
+                <input id="date_to" type="date" name="date_to" class="form-control" value="{{ request.GET.date_to }}">
+            </div>
+
+            <div class="applications-filter-actions">
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                <a href="{% url 'applications_list' %}" class="btn btn-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+
+    {% if applications %}
+        <div class="table-responsive">
+            <table class="applications-table applications-table-full">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Date Applied</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                        <tr class="table-row">
+                            <td class="company-cell">{{ app.get_company_display }}</td>
+                            <td>{{ app.job_title }}</td>
+                            <td><span class="category-badge">{{ app.get_category_display }}</span></td>
+                            <td>{{ app.location }}</td>
+                            <td>
+                                <span class="status-badge status-{{ app.status }}">
+                                    {{ app.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ app.date_applied|date:"M d, Y" }}</td>
+                            <td>
+                                <div class="action-cell">
+                                    <a href="{% url 'job_detail' app.pk %}" class="btn btn-sm btn-outline">View</a>
+                                    <a href="{% url 'edit_job' app.pk %}" class="btn btn-sm btn-outline">Edit</a>
+                                    <a href="{% url 'delete_job' app.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h3>No applications found</h3>
+            <p>Try adjusting your filters or add a new application.</p>
+            <a href="{% url 'add_application' %}" class="btn btn-primary">Add Application</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

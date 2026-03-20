@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CareerTrack - Job Application Tracker{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">Never Lose Track of Your Dream Job Again</h1>
+        <p class="hero-subtitle">
+          CareerTrack helps you organize, track, and manage all your job applications in one clean dashboard.
+          Stay on top of your career journey.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="{% url 'login' %}" class="btn btn-secondary btn-lg">Sign In</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-illustration">
+          <div class="illustration-card">
+            <div class="card-header">Recent Applications</div>
+
+            <div class="card-item">
+              <div class="item-icon google">G</div>
+              <div class="item-text">
+                <div class="item-title">Senior Engineer</div>
+                <div class="item-status">Interview Scheduled</div>
+              </div>
+            </div>
+
+            <div class="card-item">
+              <div class="item-icon microsoft">M</div>
+              <div class="item-text">
+                <div class="item-title">Product Manager</div>
+                <div class="item-status">Offer Received</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose CareerTrack?</h2>
+        <p>Everything you need to manage your job search effectively</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>Centralized Dashboard</h3>
+          <p>View all your job applications in one organized dashboard with statistics.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Track Progress</h3>
+          <p>Monitor interview stages, offers, and rejections to improve your process.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Interview Reminders</h3>
+          <p>Keep track of interview dates and recruiter info in one place.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Advanced Filtering</h3>
+          <p>Filter by company, job category, status, and date.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📁</div>
+          <h3>Resume Management</h3>
+          <p>Upload and organize resumes for each application.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💼</div>
+          <h3>Recruiter Tracking</h3>
+          <p>Store recruiter details and notes for better follow-ups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="companies" id="companies">
+    <div class="container">
+      <div class="section-header">
+        <h2>Supported Companies</h2>
+        <p>Predefined companies for quick entry</p>
+      </div>
+
+      <div class="logo-marquee" aria-label="Company logos">
+        <div class="logo-marquee__track">
+          <div class="logo-marquee__group">
+            {% for c in companies %}
+              <div class="logo-tile">
+                <img
+                  src="{% static 'images/logos/' %}{{ c.slug }}.svg"
+                  alt="{{ c.name }} logo"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="logo-marquee__group" aria-hidden="true">
+            {% for c in companies %}
+              <div class="logo-tile">
+                <img
+                  src="{% static 'images/logos/' %}{{ c.slug }}.svg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

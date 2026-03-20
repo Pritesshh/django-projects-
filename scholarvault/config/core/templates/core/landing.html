@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="sv-hero">
+    <div class="sv-float-shape" style="width:400px;height:400px;background:var(--accent);top:10%;right:-5%;"></div>
+    <div class="sv-float-shape" style="width:300px;height:300px;background:var(--ember);bottom:5%;left:-5%;animation-delay:5s;"></div>
+
+    <div class="sv-container">
+        <div class="sv-hero-content">
+            <div class="sv-hero-badge">
+                <span class="dot"></span>
+                Now in Open Beta
+            </div>
+
+            <h1 class="sv-heading-xl">
+                Your research,<br>
+                <em>beautifully</em> organized
+            </h1>
+
+            <p class="sv-hero-subtitle">
+                ScholarVault is the modern platform for researchers to upload, organize, annotate, and discover their papers — all in one elegant workspace.
+            </p>
+
+            <div class="sv-hero-actions">
+                <a href="{% url 'signup' %}" class="sv-btn sv-btn-accent sv-btn-lg">
+                    Start for free →
+                </a>
+                <a href="{% url 'features' %}" class="sv-btn sv-btn-ghost sv-btn-lg">
+                    See features
+                </a>
+            </div>
+        </div>
+
+        <div class="sv-hero-visual">
+            <div class="sv-hero-mockup">
+                <div class="sv-mockup-bar">
+                    <div class="sv-mockup-dot"></div>
+                    <div class="sv-mockup-dot"></div>
+                    <div class="sv-mockup-dot"></div>
+                    <div class="sv-mockup-url">scholarvault.io/dashboard</div>
+                </div>
+                <div class="sv-mockup-body">
+                    <div class="sv-mockup-sidebar">
+                        <div class="sv-mockup-sidebar-item active">📊 Dashboard</div>
+                        <div class="sv-mockup-sidebar-item">📄 Papers</div>
+                        <div class="sv-mockup-sidebar-item">🏷️ Tags</div>
+                        <div class="sv-mockup-sidebar-item">👤 Profile</div>
+                    </div>
+                    <div class="sv-mockup-main">
+                        <div class="sv-mockup-cards">
+                            <div class="sv-mockup-card">
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-tag" style="background:var(--accent-pale);color:var(--accent);">Machine Learning</div>
+                            </div>
+                            <div class="sv-mockup-card">
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-tag" style="background:var(--sage-light);color:var(--sage);">NLP</div>
+                            </div>
+                            <div class="sv-mockup-card">
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-tag" style="background:var(--ember-light);color:var(--ember);">Computer Vision</div>
+                            </div>
+                            <div class="sv-mockup-card">
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-line"></div>
+                                <div class="sv-mockup-card-tag" style="background:var(--amber-light);color:var(--amber);">Reinforcement</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="sv-section sv-section-alt">
+    <div class="sv-container">
+        <div class="sv-section-header sv-reveal">
+            <span class="sv-label">Features</span>
+            <h2 class="sv-heading-lg">Everything you need for<br>your research workflow</h2>
+            <p class="sv-body">A carefully designed toolset that makes managing research papers intuitive, efficient, and even enjoyable.</p>
+        </div>
+
+        <div class="sv-features-grid">
+            <div class="sv-feature-card sv-reveal sv-delay-1">
+                <div class="sv-feature-icon purple">⬆️</div>
+                <h3>Upload & Store</h3>
+                <p>Upload PDF papers to your personal vault. All files are securely stored and always accessible.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-2">
+                <div class="sv-feature-icon green">🏷️</div>
+                <h3>Tags & Categories</h3>
+                <p>Organize papers with custom tags and categories. Create your own taxonomy for quick retrieval.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-3">
+                <div class="sv-feature-icon red">🔍</div>
+                <h3>Smart Search</h3>
+                <p>Find any paper instantly with full-text search across titles, authors, and abstracts.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-4">
+                <div class="sv-feature-icon amber">📝</div>
+                <h3>Personal Notes</h3>
+                <p>Attach rich notes to every paper. Capture insights, questions, and summaries as you read.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-5">
+                <div class="sv-feature-icon blue">📊</div>
+                <h3>Research Dashboard</h3>
+                <p>See your library at a glance — stats, recent papers, tags, and quick actions in one place.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-6">
+                <div class="sv-feature-icon purple">📖</div>
+                <h3>PDF Preview</h3>
+                <p>Preview papers directly in the browser. No need to download — read, annotate, and move on.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works -->
+<section class="sv-section">
+    <div class="sv-container">
+        <div class="sv-section-header sv-reveal">
+            <span class="sv-label">How it works</span>
+            <h2 class="sv-heading-lg">Three steps to a<br>better research workflow</h2>
+        </div>
+
+        <div class="sv-steps">
+            <div class="sv-step sv-reveal sv-delay-1">
+                <div class="sv-step-number">1</div>
+                <h3>Upload your papers</h3>
+                <p>Drag and drop PDFs or use the upload form. Add metadata like title, author, and year.</p>
+            </div>
+            <div class="sv-step sv-reveal sv-delay-2">
+                <div class="sv-step-number">2</div>
+                <h3>Organize & tag</h3>
+                <p>Create categories and tags to build your personal research taxonomy. Filter and sort with ease.</p>
+            </div>
+            <div class="sv-step sv-reveal sv-delay-3">
+                <div class="sv-step-number">3</div>
+                <h3>Read & annotate</h3>
+                <p>Preview papers, write notes, and build a knowledge base. Everything is searchable and connected.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Product Screenshot -->
+<section class="sv-section sv-section-alt">
+    <div class="sv-container">
+        <div class="sv-section-header sv-reveal">
+            <span class="sv-label">Interface</span>
+            <h2 class="sv-heading-lg">Designed for focus,<br>built for researchers</h2>
+            <p class="sv-body">A clean, distraction-free interface that keeps your research front and center.</p>
+        </div>
+
+        <div class="sv-hero-mockup sv-reveal-scale" style="max-width:1000px;margin:0 auto;">
+            <div class="sv-mockup-bar">
+                <div class="sv-mockup-dot"></div>
+                <div class="sv-mockup-dot"></div>
+                <div class="sv-mockup-dot"></div>
+                <div class="sv-mockup-url">scholarvault.io/library</div>
+            </div>
+            <div class="sv-mockup-body" style="min-height:280px;">
+                <div style="flex:1;">
+                    <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center;">
+                        <div style="flex:1;height:38px;background:var(--parchment);border-radius:8px;border:1px solid var(--parchment-dark);"></div>
+                        <div style="width:100px;height:38px;background:var(--accent);border-radius:8px;"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+                        {% for i in "123456" %}
+                        <div style="background:var(--parchment);border-radius:10px;padding:16px;border:1px solid var(--parchment-dark);">
+                            <div style="height:8px;width:80%;background:var(--ink);border-radius:4px;margin-bottom:8px;"></div>
+                            <div style="height:6px;width:60%;background:var(--parchment-dark);border-radius:3px;margin-bottom:6px;"></div>
+                            <div style="height:6px;width:40%;background:var(--parchment-dark);border-radius:3px;margin-bottom:12px;"></div>
+                            <div style="display:flex;gap:6px;">
+                                <div style="height:18px;width:50px;background:var(--accent-pale);border-radius:9px;"></div>
+                                <div style="height:18px;width:40px;background:var(--sage-light);border-radius:9px;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="sv-section">
+    <div class="sv-container">
+        <div class="sv-section-header sv-reveal">
+            <span class="sv-label">Testimonials</span>
+            <h2 class="sv-heading-lg">Loved by researchers<br>around the world</h2>
+        </div>
+
+        <div class="sv-testimonials-grid">
+            <div class="sv-testimonial sv-reveal sv-delay-1">
+                <div class="sv-testimonial-stars">★★★★★</div>
+                <p class="sv-testimonial-text">"Finally, a paper management tool that doesn't feel like it was designed in 2005. ScholarVault is clean, fast, and exactly what I needed."</p>
+                <div class="sv-testimonial-author">
+                    <div class="sv-testimonial-avatar">SK</div>
+                    <div>
+                        <div class="sv-testimonial-name">Dr. Sarah Kim</div>
+                        <div class="sv-testimonial-role">ML Researcher, Stanford</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sv-testimonial sv-reveal sv-delay-2">
+                <div class="sv-testimonial-stars">★★★★★</div>
+                <p class="sv-testimonial-text">"The tagging system is brilliant. I can find any paper in seconds. My research workflow has improved dramatically since I started using ScholarVault."</p>
+                <div class="sv-testimonial-author">
+                    <div class="sv-testimonial-avatar">MP</div>
+                    <div>
+                        <div class="sv-testimonial-name">Prof. Marco Petrov</div>
+                        <div class="sv-testimonial-role">Data Science, ETH Zürich</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sv-testimonial sv-reveal sv-delay-3">
+                <div class="sv-testimonial-stars">★★★★★</div>
+                <p class="sv-testimonial-text">"The notes feature is a game changer. I can annotate papers right alongside the PDF preview. It's like having a digital lab notebook."</p>
+                <div class="sv-testimonial-author">
+                    <div class="sv-testimonial-avatar">AL</div>
+                    <div>
+                        <div class="sv-testimonial-name">Dr. Aisha Lawal</div>
+                        <div class="sv-testimonial-role">Bioinformatics, Oxford</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="sv-section">
+    <div class="sv-container">
+        <div class="sv-cta sv-reveal-scale">
+            <div class="sv-cta-content">
+                <h2>Ready to organize<br>your research?</h2>
+                <p>Join thousands of researchers who have streamlined their paper management workflow with ScholarVault.</p>
+                <div class="sv-hero-actions">
+                    <a href="{% url 'signup' %}" class="sv-btn sv-btn-white sv-btn-lg">
+                        Get Started Free →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

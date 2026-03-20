@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up — SyncFit{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <div class="auth-card animate-scale-in">
+    <div class="auth-brand">
+      <a href="{% url 'landing' %}" class="nav-brand" style="justify-content:center;">
+        <span class="nav-brand-icon">⚡</span>
+        <span class="auth-brand-name">SyncFit</span>
+      </a>
+    </div>
+
+    <div class="card">
+      <h1 class="auth-title">Create your account</h1>
+
+      {% if form.errors %}
+      <div class="form-errors-list">
+        <ul>
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+          {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'signup' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="id_username" class="form-label">Username</label>
+          {{ form.username }}
+        </div>
+
+        <div class="form-group">
+          <label for="id_email" class="form-label">Email</label>
+          {{ form.email }}
+        </div>
+
+        <div class="form-group">
+          <label for="id_password1" class="form-label">Password</label>
+          {{ form.password1 }}
+        </div>
+
+        <div class="form-group">
+          <label for="id_password2" class="form-label">Confirm Password</label>
+          {{ form.password2 }}
+        </div>
+
+        <div class="form-group">
+          <label for="id_level" class="form-label">Fitness Level</label>
+          {{ form.level }}
+          <p class="form-help">This adjusts default workout targets. You can change it later.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg mt-6">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="{% url 'login' %}">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

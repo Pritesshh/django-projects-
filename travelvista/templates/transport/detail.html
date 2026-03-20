@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ transport.name }} — Details{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+  <div class="container-narrow">
+    <!-- Detail Hero -->
+    <div class="detail-hero">
+      <div class="detail-hero-top">
+        <div class="detail-hero-title">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span class="type-badge {{ transport.transport_type|lower }}">
+              {% if transport.transport_type == 'FLIGHT' %}✈️{% elif transport.transport_type == 'TRAIN' %}🚆{% else %}🚌{% endif %}
+              {{ transport.transport_type }}
+            </span>
+            <span style="font-size:0.85rem; color: var(--text-muted);">{{ transport.date|date:"D, d M Y" }}</span>
+          </div>
+          <h1>{{ transport.name }}</h1>
+        </div>
+        <div class="detail-hero-price">
+          <div class="amount">₹{{ transport.price|floatformat:0 }}</div>
+          <div class="label">per person</div>
+        </div>
+      </div>
+
+      <!-- Route Visual -->
+      <div class="detail-route-visual">
+        <div class="detail-point">
+          <div class="time">{{ transport.departure_time|time:"H:i" }}</div>
+          <div class="city">{{ transport.source }}</div>
+        </div>
+
+        <div class="detail-route-line">
+          <span class="duration-label">{{ transport.duration }}</span>
+          <div class="line-track"></div>
+        </div>
+
+        <div class="detail-point">
+          <div class="time">{{ transport.arrival_time|time:"H:i" }}</div>
+          <div class="city">{{ transport.destination }}</div>
+        </div>
+      </div>
+
+      <!-- Details Grid -->
+      <div class="detail-info-grid">
+        {% if transport.transport_type == 'TRAIN' %}
+        <div class="info-item">
+          <div class="label">Train Number</div>
+          <div class="value">#{{ transport.train_number }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Platform</div>
+          <div class="value">Platform {{ transport.platform_number }}</div>
+        </div>
+        {% elif transport.transport_type == 'FLIGHT' %}
+        <div class="info-item">
+          <div class="label">Airline</div>
+          <div class="value">{{ transport.airline_name }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Flight Number</div>
+          <div class="value">{{ transport.flight_number }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Terminal</div>
+          <div class="value">T{{ transport.terminal_number }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Gate</div>
+          <div class="value">{{ transport.gate_number }}</div>
+        </div>
+        {% elif transport.transport_type == 'BUS' %}
+        <div class="info-item">
+          <div class="label">Bus Type</div>
+          <div class="value">{{ transport.bus_type }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Boarding Point</div>
+          <div class="value">{{ transport.boarding_point }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Dropping Point</div>
+          <div class="value">{{ transport.dropping_point }}</div>
+        </div>
+        {% endif %}
+
+        <div class="info-item">
+          <div class="label">Available Seats</div>
+          <div class="value">{{ available_count }} / {{ transport.total_seats }}</div>
+        </div>
+
+        <div class="info-item">
+          <div class="label">Duration</div>
+          <div class="value">{{ transport.duration }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align: center; margin-top: 32px;">
+      {% if user.is_authenticated %}
+      <a href="{% url 'bookings:seat_selection' transport.pk %}" class="btn btn-primary btn-lg" style="min-width:260px;">
+        Book Now — ₹{{ transport.price|floatformat:0 }} →
+      </a>
+      {% else %}
+      <a href="{% url 'accounts:login' %}?next={% url 'bookings:seat_selection' transport.pk %}" class="btn btn-primary btn-lg" style="min-width:260px;">
+        Login to Book →
+      </a>
+      {% endif %}
+    </div>
+
+    <!-- Travel Image -->
+    <div style="margin-top: 48px; border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 21/9;">
+      {% if transport.transport_type == 'FLIGHT' %}
+      <img src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=1200&q=80" alt="Flight" style="width:100%; height:100%; object-fit:cover;">
+      {% elif transport.transport_type == 'TRAIN' %}
+      <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200&q=80" alt="Train" style="width:100%; height:100%; object-fit:cover;">
+      {% else %}
+      <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200&q=80" alt="Bus" style="width:100%; height:100%; object-fit:cover;">
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load syncfit_tags %}
+
+{% block title %}Dashboard — SyncFit{% endblock %}
+
+{% block content %}
+<div class="dashboard-shell">
+
+  <!-- Header -->
+  <section class="section section-first">
+    <div class="dashboard-hero animate-slide-up">
+      <div class="dashboard-hero-left">
+        <h1 class="greeting">
+          Hey, {{ user.username }} 👋
+        </h1>
+        <p class="greeting-sub">
+          {{ today|date:"l, F j, Y" }}
+        </p>
+      </div>
+
+      <div class="dashboard-hero-right animate-slide-up animate-slide-up-1">
+        <div class="dashboard-level-card">
+          <span class="level-badge level-{{ profile.level }}">
+            {% if profile.level == 'beginner' %}🌱
+            {% elif profile.level == 'intermediate' %}🔥
+            {% else %}⚡{% endif %}
+            {{ profile.get_level_display }}
+          </span>
+
+          <form method="post" action="{% url 'dashboard' %}" class="inline-form level-form">
+            {% csrf_token %}
+            <input type="hidden" name="update_level" value="1">
+            {{ profile_form.level }}
+            <button type="submit" class="btn btn-ghost btn-sm">Update</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Today Overview -->
+  <section class="section">
+    <h2 class="section-title animate-slide-up animate-slide-up-2">📊 Today's Overview</h2>
+    <div class="grid-4">
+      <div class="card animate-slide-up animate-slide-up-3">
+        <div class="stat-icon accent-bg">🏋️</div>
+        <div class="card-label">Workouts Done</div>
+        <div class="stat-value accent">{{ today_completed_workouts }}</div>
+        <p class="text-sm text-muted mt-2">{{ today_pending_workouts }} pending</p>
+      </div>
+
+      <div class="card animate-slide-up animate-slide-up-4">
+        <div class="stat-icon cyan-bg">⏱️</div>
+        <div class="card-label">Sessions Today</div>
+        <div class="stat-value cyan">{{ today_sessions_count }}</div>
+        {% if active_session %}
+          <p class="text-sm mt-2"><span class="active-indicator"></span> Active session</p>
+        {% endif %}
+      </div>
+
+      <div class="card animate-slide-up animate-slide-up-5">
+        <div class="stat-icon purple-bg">✅</div>
+        <div class="card-label">Habits Done</div>
+        <div class="stat-value purple">
+          {{ habits_completed }}<span class="stat-unit">/ {{ habits_total }}</span>
+        </div>
+        <p class="text-sm text-muted mt-2">{{ habits_pending }} remaining</p>
+      </div>
+
+      <div class="card card-accent animate-slide-up animate-slide-up-6">
+        <div class="stat-icon orange-bg"><span class="streak-fire">🔥</span></div>
+        <div class="card-label">Workout Streak</div>
+        <div class="stat-value orange">
+          {{ current_streak }}<span class="stat-unit"> days</span>
+        </div>
+        <p class="text-sm text-muted mt-2">Best: {{ best_streak }} days</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <section class="section">
+    <h2 class="section-title animate-slide-up animate-slide-up-3">⚡ Quick Actions</h2>
+    <div class="flex gap-3 flex-wrap animate-slide-up animate-slide-up-4">
+      <form method="post" action="{% url 'start_session' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+          ⏱️ Start Session Timer
+        </button>
+      </form>
+
+      <a href="{% url 'day_view' today.year today.month today.day %}" class="btn btn-secondary">
+        📅 Today's Plan
+      </a>
+
+      <a href="{% url 'habit_checkin' %}" class="btn btn-secondary">
+        ✅ Habit Check-in
+      </a>
+
+      <form method="post" action="{% url 'log_session' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-ghost">
+          ➕ Quick Log Session
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Weekly Summary -->
+  <section class="section">
+    <h2 class="section-title animate-slide-up animate-slide-up-4">📈 This Week</h2>
+    <div class="grid-3 animate-slide-up animate-slide-up-5">
+      <div class="card">
+        <div class="card-label">Workouts</div>
+        <div class="stat-value accent">
+          {{ weekly.workouts_completed }}<span class="stat-unit">/ {{ weekly.workouts_planned }}</span>
+        </div>
+        {% if weekly.workouts_planned > 0 %}
+        <div class="progress-bar mt-4">
+          <div class="progress-fill" style="width: {{ weekly.workouts_completed|percentage:weekly.workouts_planned }}%;"></div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <div class="card-label">Volume Lifted</div>
+        <div class="stat-value cyan">
+          {{ weekly.weekly_volume|floatformat:0 }}<span class="stat-unit"> kg</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">All Habits Days</div>
+        <div class="stat-value purple">
+          {{ weekly.habits_completed_days }}<span class="stat-unit">/ 7</span>
+        </div>
+        <div class="progress-bar mt-4">
+          <div class="progress-fill" style="width: {{ weekly.habits_completed_days|percentage:7 }}%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Widget -->
+  <section class="section">
+    <div class="flex justify-between items-center mb-6 animate-slide-up animate-slide-up-5">
+      <h2 class="section-title" style="margin-bottom:0;">🏆 Achievements</h2>
+      <a href="{% url 'achievement_list' %}" class="btn btn-ghost btn-sm">View All →</a>
+    </div>
+
+    <div class="card animate-slide-up animate-slide-up-6">
+      <div class="flex items-center gap-6 flex-wrap">
+        <div>
+          <div class="stat-value accent">
+            {{ unlocked_achievements }}<span class="stat-unit">/ {{ total_achievements }}</span>
+          </div>
+          <p class="text-sm text-muted mt-1">achievements unlocked</p>
+        </div>
+
+        <div class="flex-1">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ unlocked_achievements|percentage:total_achievements }}%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Activity -->
+  <section class="section">
+    <h2 class="section-title animate-slide-up animate-slide-up-6">🕐 Recent Sessions</h2>
+
+    {% if recent_sessions %}
+    <div class="card animate-slide-up animate-slide-up-7">
+      {% for session in recent_sessions %}
+      <a href="{% url 'session_detail' session.pk %}" class="list-item" style="text-decoration:none;color:inherit;">
+        <div class="stat-icon accent-bg" style="width:36px;height:36px;font-size:var(--text-base);">🏋️</div>
+        <div class="flex-1">
+          <div class="font-semibold">Session — {{ session.date|date:"M j" }}</div>
+          <div class="text-sm text-muted">{{ session.duration_display }} · {{ session.sets.count }} sets</div>
+        </div>
+        <span class="badge badge-accent">{{ session.total_volume|floatformat:0 }} kg</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card animate-slide-up animate-slide-up-7">
+      <div class="empty-state">
+        <div class="empty-icon">🏋️</div>
+        <p class="empty-title">No sessions yet</p>
+        <p class="empty-desc">Start a timer or quick-log a session to see activity here.</p>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

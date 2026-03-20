@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Trains, Flights & Buses{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=1920&q=80" alt="Travel">
+  </div>
+
+  <div class="hero-content container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Trusted by 2M+ travellers across India
+    </div>
+
+    <h1>
+      Journey Beyond<br>
+      <span class="gradient-text">Ordinary Travel</span>
+    </h1>
+
+    <p>
+      Book trains, flights, and buses seamlessly. Discover the best routes,
+      compare prices, and travel with confidence.
+    </p>
+
+    <!-- Search Box -->
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="search-tab active" data-type="ALL" type="button">
+          🌐 All
+        </button>
+        <button class="search-tab" data-type="FLIGHT" type="button">
+          ✈️ Flights
+        </button>
+        <button class="search-tab" data-type="TRAIN" type="button">
+          🚆 Trains
+        </button>
+        <button class="search-tab" data-type="BUS" type="button">
+          🚌 Buses
+        </button>
+      </div>
+
+      <form action="{% url 'transport:search_results' %}" method="GET">
+        <input type="hidden" name="type" id="transport-type" value="ALL">
+        <div class="search-fields">
+          <div class="search-field autocomplete-wrapper">
+            <label for="source-input">From</label>
+            <input type="text" id="source-input" name="source" placeholder="Enter city" autocomplete="off">
+            <div class="autocomplete-dropdown"></div>
+          </div>
+
+          <div class="search-field autocomplete-wrapper">
+            <label for="dest-input">To</label>
+            <input type="text" id="dest-input" name="destination" placeholder="Enter city" autocomplete="off">
+            <div class="autocomplete-dropdown"></div>
+          </div>
+
+          <div class="search-field">
+            <label for="date-input">Date</label>
+            <input type="date" id="date-input" name="date" value="">
+          </div>
+
+          <button type="submit" class="btn btn-primary search-btn btn-lg">
+            Search
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Destinations -->
+<section class="section">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <h2>Popular Destinations</h2>
+      <p>Explore India's most beloved cities with the best fares</p>
+    </div>
+
+    <div class="destinations-grid">
+      <a class="destination-card scroll-reveal" href="{% url 'transport:search_results' %}?destination=Goa">
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80" alt="Goa" loading="lazy">
+        <div class="overlay">
+          <h3>Goa</h3>
+          <span class="dest-price">From ₹1,299</span>
+        </div>
+      </a>
+
+      <a class="destination-card scroll-reveal" href="{% url 'transport:search_results' %}?destination=Jaipur">
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=600&q=80" alt="Jaipur" loading="lazy">
+        <div class="overlay">
+          <h3>Jaipur</h3>
+          <span class="dest-price">From ₹899</span>
+        </div>
+      </a>
+
+      <a class="destination-card scroll-reveal" href="{% url 'transport:search_results' %}?destination=Mumbai">
+        <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&q=80" alt="Mumbai" loading="lazy">
+        <div class="overlay">
+          <h3>Mumbai</h3>
+          <span class="dest-price">From ₹699</span>
+        </div>
+      </a>
+
+      <a class="destination-card scroll-reveal" href="{% url 'transport:search_results' %}?destination=Delhi">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Delhi" loading="lazy">
+        <div class="overlay">
+          <h3>Delhi</h3>
+          <span class="dest-price">From ₹799</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Transport Types -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <h2>Your Way to Travel</h2>
+      <p>Choose your preferred mode of transport</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon blue">✈️</div>
+        <h3>Flights</h3>
+        <p>Domestic flights across India with 6+ airlines. Compare prices and book the fastest route to your destination.</p>
+      </div>
+
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon purple">🚆</div>
+        <h3>Trains</h3>
+        <p>Rajdhani, Shatabdi, Vande Bharat and more. Book train tickets with live seat availability across Indian Railways.</p>
+      </div>
+
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon teal">🚌</div>
+        <h3>Buses</h3>
+        <p>AC sleeper, Volvo, and semi-sleeper buses from top operators. Comfortable overnight journeys at great prices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offers Section -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <h2>Exclusive Offers</h2>
+      <p>Save more on every journey with our special deals</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon coral">🏷️</div>
+        <h3>First Ride Discount</h3>
+        <p>Get flat ₹500 off on your first booking. Use code FIRST500 at checkout.</p>
+      </div>
+
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon amber">⚡</div>
+        <h3>Flash Sale</h3>
+        <p>Up to 40% off on select flights every Friday. Book between 12PM-6PM for maximum savings.</p>
+      </div>
+
+      <div class="feature-card scroll-reveal">
+        <div class="feature-icon purple">🎫</div>
+        <h3>Weekend Getaway</h3>
+        <p>Special weekend bus packages starting at just ₹399. Explore nearby cities affordably.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section" style="padding-top: 0; padding-bottom: 40px;">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card scroll-reveal" style="text-align: center;">
+        <div class="stat-value" style="color: var(--accent-blue);">2M+</div>
+        <div class="stat-label">Happy Travellers</div>
+      </div>
+      <div class="stat-card scroll-reveal" style="text-align: center;">
+        <div class="stat-value" style="color: var(--accent-teal);">500+</div>
+        <div class="stat-label">Routes Covered</div>
+      </div>
+      <div class="stat-card scroll-reveal" style="text-align: center;">
+        <div class="stat-value" style="color: var(--accent-coral);">98%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var dateInput = document.getElementById('date-input');
+    if (dateInput && !dateInput.value) {
+      var today = new Date().toISOString().split('T')[0];
+      dateInput.value = today;
+      dateInput.min = today;
+    }
+  });
+</script>
+{% endblock %}

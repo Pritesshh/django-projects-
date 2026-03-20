@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block title %}Delete Expense — Spendly{% endblock %}
+{% block content %}
+<div class="form-page">
+    <div class="form-card delete-card">
+        <h2>Delete Expense?</h2>
+        <p>Are you sure you want to delete <strong>"{{ expense.title }}"</strong> (${{ expense.amount }})?</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

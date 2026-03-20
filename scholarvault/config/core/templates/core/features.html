@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Features{% endblock %}
+
+{% block content %}
+<section class="sv-about-hero">
+    <div class="sv-container">
+        <div class="sv-hero-content">
+            <span class="sv-label" style="margin-bottom:var(--space-md);display:block;">Features</span>
+            <h1 class="sv-heading-xl sv-reveal">Powerful tools for<br><em>modern</em> research</h1>
+            <p class="sv-hero-subtitle sv-reveal sv-delay-1">
+                Every feature in ScholarVault is designed with one goal: making your research workflow effortless.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="sv-section sv-section-alt">
+    <div class="sv-container">
+        <div class="sv-features-grid">
+            <div class="sv-feature-card sv-reveal sv-delay-1">
+                <div class="sv-feature-icon purple">⬆️</div>
+                <h3>Upload Research Papers</h3>
+                <p>Easily upload PDF files with metadata like title, author, year, and abstract. Your papers are securely stored and always accessible from anywhere.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-2">
+                <div class="sv-feature-icon green">🏷️</div>
+                <h3>Tags & Categories</h3>
+                <p>Create custom tags and categories to build your own research taxonomy. Organize papers by topic, methodology, project, or any system that works for you.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-3">
+                <div class="sv-feature-icon red">🔍</div>
+                <h3>Search & Filter</h3>
+                <p>Find any paper instantly with powerful search across titles, authors, and abstracts. Filter by tags, categories, year, and sort by multiple criteria.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-4">
+                <div class="sv-feature-icon amber">📝</div>
+                <h3>Personal Notes</h3>
+                <p>Attach unlimited notes to every paper. Capture key insights, questions, critiques, and summaries. Build a knowledge base as you read.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-5">
+                <div class="sv-feature-icon blue">📊</div>
+                <h3>Research Dashboard</h3>
+                <p>Get a bird's eye view of your library — total papers, recent uploads, popular tags, and quick actions, all in a clean dashboard interface.</p>
+            </div>
+            <div class="sv-feature-card sv-reveal sv-delay-6">
+                <div class="sv-feature-icon purple">📖</div>
+                <h3>PDF Preview</h3>
+                <p>Read papers directly in the browser without downloading. The built-in PDF viewer lets you quickly scan content alongside your notes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sv-section">
+    <div class="sv-container">
+        <div class="sv-cta sv-reveal-scale">
+            <div class="sv-cta-content">
+                <h2>Ready to try<br>ScholarVault?</h2>
+                <p>Start organizing your research in minutes. Free forever for individual researchers.</p>
+                <a href="{% url 'signup' %}" class="sv-btn sv-btn-white sv-btn-lg">Get Started Free →</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

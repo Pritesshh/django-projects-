@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="container">
+    <!-- Results Header -->
+    <div class="results-header">
+      <h1>
+        {% if source and destination %}
+          {{ source }} → {{ destination }}
+        {% else %}
+          All Available Routes
+        {% endif %}
+      </h1>
+      <p class="result-meta">
+        {{ result_count }} result{{ result_count|pluralize }} found
+        {% if travel_date %} · {{ travel_date }}{% endif %}
+        {% if transport_type and transport_type != 'ALL' %} · {{ transport_type }}{% endif %}
+      </p>
+    </div>
+
+    <div class="results-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <form method="GET" action="{% url 'transport:search_results' %}">
+          <input type="hidden" name="source" value="{{ source }}">
+          <input type="hidden" name="destination" value="{{ destination }}">
+          <input type="hidden" name="date" value="{{ travel_date }}">
+
+          <div class="filter-group">
+            <h4>Transport Type</h4>
+            <label class="filter-option">
+              <input type="radio" name="type" value="ALL" {% if transport_type == 'ALL' or not transport_type %}checked{% endif %}>
+              All Types
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="type" value="FLIGHT" {% if transport_type == 'FLIGHT' %}checked{% endif %}>
+              ✈️ Flights
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="type" value="TRAIN" {% if transport_type == 'TRAIN' %}checked{% endif %}>
+              🚆 Trains
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="type" value="BUS" {% if transport_type == 'BUS' %}checked{% endif %}>
+              🚌 Buses
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Sort By</h4>
+            <label class="filter-option">
+              <input type="radio" name="sort" value="price" {% if sort_by == 'price' %}checked{% endif %}>
+              Price (Low to High)
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="sort" value="departure" {% if sort_by == 'departure' %}checked{% endif %}>
+              Departure Time
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="sort" value="duration" {% if sort_by == 'duration' %}checked{% endif %}>
+              Duration
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Time</h4>
+            <label class="filter-option">
+              <input type="radio" name="time_filter" value="" checked>
+              Any Time
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="time_filter" value="morning">
+              🌅 Morning (6AM–12PM)
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="time_filter" value="afternoon">
+              ☀️ Afternoon (12PM–6PM)
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="time_filter" value="evening">
+              🌙 Evening (6PM+)
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+        </form>
+      </aside>
+
+      <!-- Results List -->
+      <div class="results-list">
+        {% for transport in results %}
+        <div class="result-card">
+          <div class="result-info">
+            <div class="result-name">
+              <span class="type-badge {{ transport.transport_type|lower }}">
+                {% if transport.transport_type == 'FLIGHT' %}✈️{% elif transport.transport_type == 'TRAIN' %}🚆{% else %}🚌{% endif %}
+                {{ transport.transport_type }}
+              </span>
+              <h3>{{ transport.name }}</h3>
+            </div>
+
+            <div class="result-route">
+              <div class="route-point">
+                <span class="route-time">{{ transport.departure_time|time:"H:i" }}</span>
+                <span class="route-city">{{ transport.source }}</span>
+              </div>
+
+              <div class="route-line">
+                <span class="duration">{{ transport.duration }}</span>
+                <div class="line"></div>
+              </div>
+
+              <div class="route-point">
+                <span class="route-time">{{ transport.arrival_time|time:"H:i" }}</span>
+                <span class="route-city">{{ transport.destination }}</span>
+              </div>
+            </div>
+
+            <div class="result-meta-info">
+              <span>📅 {{ transport.date|date:"d M Y" }}</span>
+              {% if transport.train_number %}
+              <span>🔢 #{{ transport.train_number }}</span>
+              {% elif transport.flight_number %}
+              <span>🔢 {{ transport.flight_number }}</span>
+              {% elif transport.bus_type %}
+              <span>🚌 {{ transport.bus_type }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="result-action">
+            <div class="result-price">
+              <div class="amount">₹{{ transport.price|floatformat:0 }}</div>
+              <div class="per">per person</div>
+            </div>
+            <span class="result-seats {% if transport.available_seats < 10 %}low{% endif %}">
+              {{ transport.available_seats }} seats left
+            </span>
+            <a href="{% url 'transport:detail' transport.pk %}" class="btn btn-primary btn-sm">
+              View Details →
+            </a>
+          </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+          <div class="icon">🔍</div>
+          <h3>No routes found</h3>
+          <p>Try adjusting your search criteria or explore different dates.</p>
+          <a href="{% url 'transport:landing' %}" class="btn btn-primary">Back to Home</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

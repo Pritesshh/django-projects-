@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In — ScholarVault</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+    <div class="sv-auth-page">
+        <div class="sv-auth-card">
+            <div class="sv-auth-header">
+                <a href="{% url 'landing' %}" class="sv-logo">
+                    <div class="sv-logo-icon">📚</div>
+                    ScholarVault
+                </a>
+                <h1>Welcome back</h1>
+                <p>Log in to access your research vault</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="sv-alert sv-alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="sv-form-group">
+                    <label>Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="sv-form-error">{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="sv-form-group">
+                    <label>Password</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                        <div class="sv-form-error">{{ form.password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="sv-btn sv-btn-accent sv-btn-lg w-full">
+                    Log In →
+                </button>
+            </form>
+
+            <div class="sv-auth-footer">
+                Don't have an account? <a href="{% url 'signup' %}">Sign up</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

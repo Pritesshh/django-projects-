@@ -1,0 +1,745 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock %}
+
+{% block body %}
+
+<div class="landing">
+
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="landing-container">
+            <div class="landing-nav-inner">
+                <a href="{% url 'landing' %}" class="landing-logo">
+                    <span class="landing-logo-icon">◆</span>
+                    Cli<span class="text-gold">ento</span>
+                </a>
+
+                <div class="landing-nav-links">
+                    <a href="#features" class="landing-nav-link">Features</a>
+                    <a href="#how-it-works" class="landing-nav-link">How It Works</a>
+                    <a href="#testimonials" class="landing-nav-link">Testimonials</a>
+                    <a href="#pricing" class="landing-nav-link">Pricing</a>
+                </div>
+
+                <div class="landing-nav-actions">
+                    <a href="{% url 'login' %}" class="landing-btn-ghost">Sign In</a>
+                    <a href="{% url 'signup' %}" class="landing-btn-gold">Get Started Free</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-blob hero-blob-3"></div>
+        <div class="hero-grid-pattern"></div>
+
+        <div class="landing-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Now in Public Beta — Free for Early Adopters
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="hero-title-line hero-title-line-1">Manage Clients.</span>
+                    <span class="hero-title-line hero-title-line-2">Track Projects.</span>
+                    <span class="hero-title-line hero-title-line-3">Get <span class="hero-title-accent">Paid</span>.</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    The all-in-one client portal built for freelancers, agencies, and creative professionals.
+                    Organize everything from proposals to payments in one beautifully designed workspace.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="{% url 'signup' %}" class="landing-btn-gold landing-btn-lg">
+                        Start Free Trial
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="#features" class="landing-btn-outline landing-btn-lg">
+                        <span class="btn-play-icon">▶</span>
+                        See How It Works
+                    </a>
+                </div>
+
+                <div class="hero-social-proof">
+                    <div class="hero-avatars">
+                        <div class="hero-avatar-stack">
+                            <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100" alt="User" class="hero-avatar-img">
+                            <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100" alt="User" class="hero-avatar-img">
+                            <img src="https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=100" alt="User" class="hero-avatar-img">
+                            <img src="https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg?auto=compress&cs=tinysrgb&w=100" alt="User" class="hero-avatar-img">
+                            <div class="hero-avatar-count">+2k</div>
+                        </div>
+                    </div>
+                    <div class="hero-proof-text">
+                        <div class="hero-stars">★★★★★</div>
+                        <span>Trusted by <strong>2,000+</strong> freelancers worldwide</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-preview">
+                <div class="hero-preview-browser">
+                    <div class="browser-dots">
+                        <span class="browser-dot red"></span>
+                        <span class="browser-dot yellow"></span>
+                        <span class="browser-dot green"></span>
+                    </div>
+                    <div class="browser-address">cliento.app/dashboard</div>
+                </div>
+
+                <div class="hero-preview-screen">
+                    <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cliento Dashboard Preview" class="hero-preview-img">
+
+                    <div class="hero-float-card hero-float-card-1">
+                        <div class="float-card-icon float-card-icon-green">↑</div>
+                        <div>
+                            <div class="float-card-label">Revenue</div>
+                            <div class="float-card-value">₹48,250</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-float-card hero-float-card-2">
+                        <div class="float-card-icon float-card-icon-blue">◆</div>
+                        <div>
+                            <div class="float-card-label">Active Projects</div>
+                            <div class="float-card-value">12</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-float-card hero-float-card-3">
+                        <div class="float-card-icon float-card-icon-amber">★</div>
+                        <div>
+                            <div class="float-card-label">Client Rating</div>
+                            <div class="float-card-value">4.9/5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logos -->
+    <section class="logos-section">
+        <div class="landing-container">
+            <p class="logos-label">Trusted by creative teams at</p>
+            <div class="logos-track">
+                <div class="logos-slide">
+                    <div class="logo-item">Spotify</div>
+                    <div class="logo-item">Airbnb</div>
+                    <div class="logo-item">Stripe</div>
+                    <div class="logo-item">Notion</div>
+                    <div class="logo-item">Figma</div>
+                    <div class="logo-item">Linear</div>
+                    <div class="logo-item">Vercel</div>
+                    <div class="logo-item">Framer</div>
+                    <div class="logo-item">Spotify</div>
+                    <div class="logo-item">Airbnb</div>
+                    <div class="logo-item">Stripe</div>
+                    <div class="logo-item">Notion</div>
+                    <div class="logo-item">Figma</div>
+                    <div class="logo-item">Linear</div>
+                    <div class="logo-item">Vercel</div>
+                    <div class="logo-item">Framer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+        <div class="landing-container">
+            <div class="section-header">
+                <div class="section-badge">Features</div>
+                <h2 class="section-heading">
+                    Everything you need to<br>
+                    <span class="text-gold">run your business</span>
+                </h2>
+                <p class="section-desc">
+                    From client onboarding to final payment, Cliento streamlines every step
+                    of your freelance workflow.
+                </p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-item bento-large">
+                    <div class="bento-visual">
+                        <img src="https://images.pexels.com/photos/3184287/pexels-photo-3184287.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Client Management" class="bento-img">
+                        <div class="bento-overlay"></div>
+                    </div>
+                    <div class="bento-content">
+                        <div class="bento-icon">🏢</div>
+                        <h3 class="bento-title">Client Management</h3>
+                        <p class="bento-desc">
+                            Organize all your clients in one place. Track contacts, projects, payments,
+                            and communication history with a beautiful, intuitive interface.
+                        </p>
+                        <div class="bento-tags">
+                            <span class="bento-tag">Company Profiles</span>
+                            <span class="bento-tag">Contact Details</span>
+                            <span class="bento-tag">Project History</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-medium">
+                    <div class="bento-content">
+                        <div class="bento-icon">📁</div>
+                        <h3 class="bento-title">Project Tracking</h3>
+                        <p class="bento-desc">
+                            Create projects, set deadlines, manage tasks, and track progress — all connected to your clients.
+                        </p>
+
+                        <div class="bento-demo-progress">
+                            <div class="demo-progress-item">
+                                <span class="demo-progress-label">Website Redesign</span>
+                                <div class="demo-progress-bar">
+                                    <div class="demo-progress-fill" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="demo-progress-item">
+                                <span class="demo-progress-label">Brand Identity</span>
+                                <div class="demo-progress-bar">
+                                    <div class="demo-progress-fill" style="width: 62%;"></div>
+                                </div>
+                            </div>
+                            <div class="demo-progress-item">
+                                <span class="demo-progress-label">Mobile App</span>
+                                <div class="demo-progress-bar">
+                                    <div class="demo-progress-fill" style="width: 34%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-medium">
+                    <div class="bento-content">
+                        <div class="bento-icon">💳</div>
+                        <h3 class="bento-title">Payment Tracking</h3>
+                        <p class="bento-desc">
+                            Never miss a payment. Track invoices, monitor pending amounts,
+                            and view your complete financial history.
+                        </p>
+
+                        <div class="bento-demo-payments">
+                            <div class="demo-payment-row">
+                                <div class="demo-payment-info">
+                                    <div class="demo-payment-company">Acme Corp</div>
+                                    <div class="demo-payment-date">Mar 15, 2024</div>
+                                </div>
+                                <div class="demo-payment-amount demo-amount-paid">₹4,500</div>
+                            </div>
+
+                            <div class="demo-payment-row">
+                                <div class="demo-payment-info">
+                                    <div class="demo-payment-company">TechFlow Inc</div>
+                                    <div class="demo-payment-date">Mar 22, 2024</div>
+                                </div>
+                                <div class="demo-payment-amount demo-amount-pending">₹2,800</div>
+                            </div>
+
+                            <div class="demo-payment-row">
+                                <div class="demo-payment-info">
+                                    <div class="demo-payment-company">DesignLab</div>
+                                    <div class="demo-payment-date">Mar 28, 2024</div>
+                                </div>
+                                <div class="demo-payment-amount demo-amount-paid">₹6,200</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-small">
+                    <div class="bento-content">
+                        <div class="bento-icon">💬</div>
+                        <h3 class="bento-title">Client Chat</h3>
+                        <p class="bento-desc">
+                            Communicate directly with clients. Project-based conversations keep everything organized.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-small">
+                    <div class="bento-content">
+                        <div class="bento-icon">✅</div>
+                        <h3 class="bento-title">Task Management</h3>
+                        <p class="bento-desc">
+                            Break projects into tasks. Check them off. Watch your progress bar fill up satisfyingly.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-small">
+                    <div class="bento-content">
+                        <div class="bento-icon">📎</div>
+                        <h3 class="bento-title">File Sharing</h3>
+                        <p class="bento-desc">
+                            Upload deliverables, contracts, and assets directly to each project for easy access.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-wide">
+                    <div class="bento-wide-inner">
+                        <div class="bento-content">
+                            <div class="bento-icon">📊</div>
+                            <h3 class="bento-title">Dashboard Analytics</h3>
+                            <p class="bento-desc">
+                                Get a bird's-eye view of your entire business. Earnings, active projects,
+                                pending payments, upcoming deadlines — all at a glance.
+                            </p>
+                            <a href="{% url 'signup' %}" class="landing-btn-gold landing-btn-sm">Try It Free →</a>
+                        </div>
+                        <div class="bento-wide-visual">
+                            <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dashboard" class="bento-wide-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-it-works">
+        <div class="landing-container">
+            <div class="section-header">
+                <div class="section-badge">How It Works</div>
+                <h2 class="section-heading">
+                    Up and running in<br>
+                    <span class="text-gold">three simple steps</span>
+                </h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-visual">
+                        <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sign Up" class="step-img">
+                    </div>
+                    <h3 class="step-title">Create Your Account</h3>
+                    <p class="step-desc">Sign up in 30 seconds. No credit card required. Start with our generous free tier.</p>
+                </div>
+
+                <div class="step-connector">
+                    <div class="step-connector-line"></div>
+                    <div class="step-connector-dot"></div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-visual">
+                        <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Add Clients" class="step-img">
+                    </div>
+                    <h3 class="step-title">Add Your Clients</h3>
+                    <p class="step-desc">Import your existing clients or add them manually. Create projects and start tracking work.</p>
+                </div>
+
+                <div class="step-connector">
+                    <div class="step-connector-line"></div>
+                    <div class="step-connector-dot"></div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-visual">
+                        <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Get Paid" class="step-img">
+                    </div>
+                    <h3 class="step-title">Deliver & Get Paid</h3>
+                    <p class="step-desc">Track progress, communicate with clients, and monitor every payment from one dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase -->
+    <section class="showcase-section">
+        <div class="landing-container">
+            <div class="section-header">
+                <div class="section-badge">Built for Creators</div>
+                <h2 class="section-heading">
+                    Designed for people who<br>
+                    <span class="text-gold">make beautiful things</span>
+                </h2>
+                <p class="section-desc">
+                    Whether you're a solo designer, development studio, or creative agency — Cliento adapts to your workflow.
+                </p>
+            </div>
+
+            <div class="showcase-grid">
+                <div class="showcase-item showcase-item-tall">
+                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Creative workspace" class="showcase-img">
+                    <div class="showcase-overlay">
+                        <span class="showcase-cat">Freelancers</span>
+                        <h4 class="showcase-title">Solo Creatives</h4>
+                    </div>
+                </div>
+
+                <div class="showcase-item">
+                    <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Team meeting" class="showcase-img">
+                    <div class="showcase-overlay">
+                        <span class="showcase-cat">Agencies</span>
+                        <h4 class="showcase-title">Creative Teams</h4>
+                    </div>
+                </div>
+
+                <div class="showcase-item">
+                    <img src="https://images.pexels.com/photos/3184611/pexels-photo-3184611.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Developers" class="showcase-img">
+                    <div class="showcase-overlay">
+                        <span class="showcase-cat">Studios</span>
+                        <h4 class="showcase-title">Dev Studios</h4>
+                    </div>
+                </div>
+
+                <div class="showcase-item showcase-item-tall">
+                    <img src="https://images.pexels.com/photos/3184405/pexels-photo-3184405.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Collaboration" class="showcase-img">
+                    <div class="showcase-overlay">
+                        <span class="showcase-cat">Consultants</span>
+                        <h4 class="showcase-title">Business Pros</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="landing-container">
+            <div class="stats-row">
+                <div class="stat-block">
+                    <div class="stat-block-value">2,000+</div>
+                    <div class="stat-block-label">Active Users</div>
+                </div>
+                <div class="stat-divider"></div>
+
+                <div class="stat-block">
+                    <div class="stat-block-value">₹12L+</div>
+                    <div class="stat-block-label">Payments Tracked</div>
+                </div>
+                <div class="stat-divider"></div>
+
+                <div class="stat-block">
+                    <div class="stat-block-value">15,000+</div>
+                    <div class="stat-block-label">Projects Managed</div>
+                </div>
+                <div class="stat-divider"></div>
+
+                <div class="stat-block">
+                    <div class="stat-block-value">99.9%</div>
+                    <div class="stat-block-label">Uptime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="landing-container">
+            <div class="section-header">
+                <div class="section-badge">Testimonials</div>
+                <h2 class="section-heading">
+                    Loved by freelancers<br>
+                    <span class="text-gold">around the world</span>
+                </h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card testimonial-featured">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">
+                        "Cliento completely transformed how I manage my freelance business. I went from scattered spreadsheets to having everything — clients, projects, invoices — in one gorgeous interface. My clients are impressed, and I've never missed a payment since."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Sarah Chen" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Sarah Chen</div>
+                            <div class="testimonial-role">Freelance Designer — San Francisco</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">
+                        "Finally, a tool that doesn't look like it was built in 2005. The dark UI is stunning, and the workflow is so intuitive. Highly recommend."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Marcus Rivera" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Marcus Rivera</div>
+                            <div class="testimonial-role">Creative Director — Austin</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">
+                        "We switched our entire agency to Cliento. The project tracking and payment features alone saved us 10+ hours a week. Game changer."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Priya Patel" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Priya Patel</div>
+                            <div class="testimonial-role">Agency Owner — London</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <blockquote class="testimonial-quote">
+                        "The client portal is sleek, professional, and easy to use. My clients love logging in and seeing their project progress. It adds so much credibility."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=100" alt="James Okafor" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">James Okafor</div>
+                            <div class="testimonial-role">Full-Stack Developer — Lagos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <div class="landing-container">
+            <div class="section-header">
+                <div class="section-badge">Pricing</div>
+                <h2 class="section-heading">
+                    Simple, transparent<br>
+                    <span class="text-gold">pricing for everyone</span>
+                </h2>
+                <p class="section-desc">Start free. Upgrade when you're ready. No hidden fees. Cancel anytime.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-plan-name">Starter</div>
+                        <div class="pricing-price">
+                            <span class="pricing-currency">₹</span>
+                            <span class="pricing-amount">0</span>
+                            <span class="pricing-period">/month</span>
+                        </div>
+                        <p class="pricing-desc">Perfect for freelancers just getting started</p>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Up to 5 clients</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> 10 active projects</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Basic payment tracking</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Client messaging</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> 500MB file storage</li>
+                        <li class="pricing-feature pricing-feature-disabled"><span class="pricing-x">✕</span> Custom branding</li>
+                        <li class="pricing-feature pricing-feature-disabled"><span class="pricing-x">✕</span> Priority support</li>
+                    </ul>
+
+                    <a href="{% url 'signup' %}" class="landing-btn-outline pricing-btn">Get Started Free</a>
+                </div>
+
+                <div class="pricing-card pricing-card-popular">
+                    <div class="pricing-popular-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <div class="pricing-plan-name">Professional</div>
+                        <div class="pricing-price">
+                            <span class="pricing-currency">₹</span>
+                            <span class="pricing-amount">1,500</span>
+                            <span class="pricing-period">/month</span>
+                        </div>
+                        <p class="pricing-desc">For growing freelancers and small teams</p>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Unlimited clients</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Unlimited projects</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Advanced analytics</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Invoice generation</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> 10GB file storage</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Custom branding</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Priority support</li>
+                    </ul>
+
+                    <a href="{% url 'signup' %}" class="landing-btn-gold pricing-btn">Start 14-Day Trial</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-plan-name">Agency</div>
+                        <div class="pricing-price">
+                            <span class="pricing-currency">₹</span>
+                            <span class="pricing-amount">4,500</span>
+                            <span class="pricing-period">/month</span>
+                        </div>
+                        <p class="pricing-desc">For agencies and larger creative teams</p>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Everything in Pro</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Team collaboration</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Client portal access</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> API access</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> 100GB file storage</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> White-label options</li>
+                        <li class="pricing-feature"><span class="pricing-check">✓</span> Dedicated account manager</li>
+                    </ul>
+
+                    <a href="{% url 'signup' %}" class="landing-btn-outline pricing-btn">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="landing-container">
+            <div class="section-header">
+                <div class="section-badge">FAQ</div>
+                <h2 class="section-heading">
+                    Frequently asked<br>
+                    <span class="text-gold">questions</span>
+                </h2>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4 class="faq-question">Is there really a free plan?</h4>
+                    <p class="faq-answer">Yes! Our Starter plan is completely free, forever. No credit card required. You can manage up to 5 clients and 10 projects at no cost.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 class="faq-question">Can I cancel anytime?</h4>
+                    <p class="faq-answer">Absolutely. There are no contracts or commitments. You can upgrade, downgrade, or cancel your plan at any time from your account settings.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 class="faq-question">Is my data secure?</h4>
+                    <p class="faq-answer">We use bank-level encryption (AES-256) for all data at rest and in transit. Your data is backed up daily and stored across multiple secure data centers.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 class="faq-question">Can my clients access the portal?</h4>
+                    <p class="faq-answer">On the Professional and Agency plans, you can give clients read-only access to their projects, files, and payment history through a branded portal.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 class="faq-question">Do you offer integrations?</h4>
+                    <p class="faq-answer">We're building integrations with Stripe, PayPal, Slack, Google Workspace, and more. API access is available on the Agency plan for custom integrations.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 class="faq-question">What kind of support do you offer?</h4>
+                    <p class="faq-answer">All plans include email support. Professional and Agency plans include priority support with guaranteed response times under 4 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-blob cta-blob-1"></div>
+        <div class="cta-blob cta-blob-2"></div>
+
+        <div class="landing-container">
+            <div class="cta-content">
+                <h2 class="cta-heading">
+                    Ready to take control of<br>
+                    your <span class="text-gold">freelance business</span>?
+                </h2>
+                <p class="cta-desc">
+                    Join 2,000+ freelancers and agencies who trust Cliento to manage their clients,
+                    projects, and payments.
+                </p>
+
+                <div class="cta-actions">
+                    <a href="{% url 'signup' %}" class="landing-btn-gold landing-btn-lg">
+                        Start Free Trial
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="{% url 'login' %}" class="landing-btn-ghost landing-btn-lg">
+                        Sign In to Dashboard
+                    </a>
+                </div>
+
+                <p class="cta-footnote">
+                    Free forever on Starter plan · No credit card required · Setup in 30 seconds
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="landing-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="{% url 'landing' %}" class="landing-logo footer-logo">
+                        <span class="landing-logo-icon">◆</span>
+                        Cli<span class="text-gold">ento</span>
+                    </a>
+                    <p class="footer-brand-desc">
+                        The modern client portal for freelancers and creative agencies.
+                        Manage clients, track projects, get paid — all in one place.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link">𝕏</a>
+                        <a href="#" class="footer-social-link">in</a>
+                        <a href="#" class="footer-social-link">gh</a>
+                        <a href="#" class="footer-social-link">yt</a>
+                    </div>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-col-title">Product</h4>
+                    <a href="#features" class="footer-link">Features</a>
+                    <a href="#pricing" class="footer-link">Pricing</a>
+                    <a href="#" class="footer-link">Changelog</a>
+                    <a href="#" class="footer-link">Roadmap</a>
+                    <a href="#" class="footer-link">API Docs</a>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-col-title">Company</h4>
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Careers</a>
+                    <a href="#" class="footer-link">Contact</a>
+                    <a href="#" class="footer-link">Press Kit</a>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-col-title">Support</h4>
+                    <a href="#" class="footer-link">Help Center</a>
+                    <a href="#" class="footer-link">Community</a>
+                    <a href="#" class="footer-link">Status Page</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 Cliento. All rights reserved. Built with ♥ for freelancers.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" class="footer-link">Privacy</a>
+                    <a href="#" class="footer-link">Terms</a>
+                    <a href="#" class="footer-link">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+{% endblock %}

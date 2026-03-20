@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block body %}
+<div class="app-layout">
+    {% include 'partials/sidebar.html' with active='projects' %}
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a href="{% url 'project_list' %}">Projects</a>
+                <span>›</span>
+                <span class="current">{{ project.name }}</span>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <!-- Project Header -->
+            <div class="detail-header">
+                <div class="detail-header-info">
+                    <h1>{{ project.name }}</h1>
+                    <div class="detail-header-meta">
+                        <span class="badge badge-{{ project.status }}">{{ project.get_status_display }}</span>
+                        <span class="detail-meta-item">🏢 <a href="{% url 'client_detail' project.client.pk %}">{{ project.client.company_name }}</a></span>
+                        {% if project.deadline %}
+                        <span class="detail-meta-item">📅 {{ project.deadline|date:"M d, Y" }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="detail-actions">
+                    <a href="{% url 'project_edit' project.pk %}" class="btn btn-secondary">Edit Project</a>
+                    <form method="post" action="{% url 'project_delete' project.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this project?')">Delete</button>
+                    </form>
+                </div>
+            </div>
+
+            {% if project.description %}
+            <div class="card mb-24">
+                <div class="card-body">
+                    <p class="text-secondary-body">{{ project.description|linebreaksbr }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Progress -->
+            <div class="card mb-24">
+                <div class="card-body">
+                    <div class="flex-between mb-8">
+                        <span class="progress-label">Progress</span>
+                        <span class="progress-value">{{ project.progress }}%</span>
+                    </div>
+                    <div class="progress-bar progress-bar-lg">
+                        <div class="progress-fill" style="width: {{ project.progress }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- Tasks -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📋 Tasks ({{ tasks.count }})</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Add Task Form -->
+                        <form method="post" class="form-inline mb-24">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                {{ task_form.title }}
+                            </div>
+                            <button type="submit" name="add_task" class="btn btn-primary btn-sm">Add</button>
+                        </form>
+
+                        <!-- Task List -->
+                        <ul class="task-list stagger-children">
+                            {% for task in tasks %}
+                            <li class="task-item">
+                                <form method="post" class="task-toggle-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="task_id" value="{{ task.pk }}">
+                                    {% if task.is_completed %}
+                                    <button type="submit" name="toggle_task" class="task-checkbox checked"></button>
+                                    {% else %}
+                                    <button type="submit" name="toggle_task" class="task-checkbox"></button>
+                                    {% endif %}
+                                </form>
+                                {% if task.is_completed %}
+                                <span class="task-text completed">{{ task.title }}</span>
+                                {% else %}
+                                <span class="task-text">{{ task.title }}</span>
+                                {% endif %}
+                                <div class="task-actions">
+                                    <form method="post" class="task-toggle-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="task_id" value="{{ task.pk }}">
+                                        <button type="submit" name="delete_task" class="btn btn-sm btn-danger btn-icon btn-icon-xs">✕</button>
+                                    </form>
+                                </div>
+                            </li>
+                            {% empty %}
+                            <li class="empty-cell">No tasks yet. Add one above!</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Files -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📎 Files ({{ files.count }})</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Upload Form -->
+                        <form method="post" enctype="multipart/form-data" class="mb-24">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label>File Name</label>
+                                {{ file_form.name }}
+                            </div>
+                            <div class="form-group">
+                                <label>File</label>
+                                {{ file_form.file }}
+                            </div>
+                            <button type="submit" name="upload_file" class="btn btn-primary btn-sm">Upload</button>
+                        </form>
+
+                        <!-- File List -->
+                        <div class="file-list stagger-children">
+                            {% for file in files %}
+                            <a href="{{ file.file.url }}" class="file-item" target="_blank">
+                                <div class="file-icon">📄</div>
+                                <div>
+                                    <div class="file-name">{{ file.name }}</div>
+                                    <div class="file-date">{{ file.uploaded_at|date:"M d, Y" }}</div>
+                                </div>
+                            </a>
+                            {% empty %}
+                            <p class="empty-cell empty-cell-full">No files uploaded</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+{% endblock %}
